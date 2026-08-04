@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Type
+   Bodoni Moda carries both opsz and wght axes, so display sizes get letterforms
+   actually drawn for display sizes rather than a text face scaled up. It is
+   never used below 32px: white-on-oxblood blooms optically and a Didone's
+   hairlines disappear at text sizes on this background.
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-moda-var.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/plex-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/plex-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-matched fallbacks so the swap does not move the page. */
+@font-face {
+  font-family: 'Bodoni Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Times');
+  size-adjust: 94%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plex Fallback';
+  src: local('Helvetica Neue'), local('Arial'), local('Liberation Sans');
+  size-adjust: 101%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --color-oxblood: #40160d;
+  --color-oxblood-deep: #2a0d07;
+  --color-oxblood-raised: #5a2416;
+  --color-bone: #ffffff;
+  --color-bone-muted: #cfc4c2;
+
+  /* Warm-cast white rather than a pure white, so hairlines read warm against
+     the oxblood without introducing a third brand colour. */
+  --color-hairline: rgb(255 240 236 / 0.14);
+  --color-hairline-strong: rgb(255 240 236 / 0.28);
+
+  --font-display: 'Bodoni Moda', 'Bodoni Fallback', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', 'Plex Fallback', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --ease-physical: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-oxblood);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Nothing scrolls horizontally, ever. */
+    overflow-x: hidden;
+  }
+
+  /* German compounds are long. Allow the browser to break them rather than
+     letting a word push the layout wider than the viewport. */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  label {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-bone);
+    color: var(--color-oxblood);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.022em;
+    line-height: 0.98;
+  }
+
+  /* Small mono labels: section indices, field labels, CHF figures, durations. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-bone-muted);
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  /* Primary action. White is the loudest thing available on oxblood, which is
+     what a CTA should be, and it keeps the identity at two colours. */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.875rem 2rem;
+    background: var(--color-bone);
+    color: var(--color-oxblood);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--color-bone);
+    transition:
+      transform 180ms var(--ease-physical),
+      background-color 180ms var(--ease-physical),
+      color 180ms var(--ease-physical);
+  }
+  .btn-primary:hover {
+    background: var(--color-bone-muted);
+    border-color: var(--color-bone-muted);
+    transform: translateY(-2px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 1.5rem;
+    color: var(--color-bone);
+    border: 1px solid var(--color-hairline-strong);
+    transition:
+      border-color 180ms var(--ease-physical),
+      background-color 180ms var(--ease-physical);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-bone);
+    background: var(--color-oxblood-raised);
+  }
+}
+
+/* One orchestrated page-load reveal, not twenty scattered ones. */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: reveal 620ms var(--ease-physical) forwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+  @keyframes reveal {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Scroll reveals, used only on the work frame. */
+  .on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 600ms var(--ease-physical),
+      transform 600ms var(--ease-physical);
+  }
+  .on-scroll.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}

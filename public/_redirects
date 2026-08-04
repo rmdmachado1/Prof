@@ -1,0 +1,14 @@
+# Netlify / Cloudflare Pages redirect rules.
+# Existing files always win over these rules, so /media, /fonts and the built
+# pages are served directly and never rewritten.
+
+# Short links, so /buchen can be pasted into Instagram without the prefix.
+/buchen              /de/buchen   301
+/book                /en/book     301
+/de/book             /de/buchen   301
+/en/buchen           /en/book     301
+
+# TODO(rmd): replace with explicit one-to-one mappings once the indexed URLs
+# from the Base44 site are known. Until then anything else that was previously
+# indexed lands on the German home page rather than a 404.
+/*                   /de          301

@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { SITE, ROUTES, type Locale } from '../config';
+import { getContent } from '../i18n/content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  locale: Locale;
+  /** Which page this is, so hreflang can point at the right counterpart. */
+  page: 'home' | 'book';
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const t = getContent(locale);
+
+const paths = { de: ROUTES.de[page], en: ROUTES.en[page] };
+const canonical = new URL(paths[locale], SITE).href;
+const ogImage = new URL('/og.png', SITE).href;
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    {/* Reciprocal hreflang. German is x-default: the market is German-speaking. */}
+    <link rel="alternate" hreflang="de" href={new URL(paths.de, SITE).href} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, SITE).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.de, SITE).href} />
+
+    {/* Carried over from the existing site so the installed app keeps its
+        identity; theme-color moves to oxblood so browser chrome matches. */}
+    <meta name="theme-color" content="#40160D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Real Media Design" />
+    <meta name="application-name" content="Real Media Design" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Real Media Design" />
+    <meta property="og:locale" content={locale === 'de' ? 'de_CH' : 'en_GB'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {/* Only the two faces that paint above the fold are preloaded. */}
+    <link
+      rel="preload"
+      href="/fonts/bodoni-moda-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plex-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+  </head>
+
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-bone focus:px-4 focus:py-3 focus:text-oxblood"
+    >
+      {t.nav.skipToContent}
+    </a>
+
+    <Header locale={locale} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

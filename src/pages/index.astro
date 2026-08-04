@@ -1,0 +1,56 @@
+---
+import { SITE } from '../config';
+const de = new URL('/de', SITE).href;
+const en = new URL('/en', SITE).href;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REAL MEDIA DESIGN — Web Development</title>
+    <meta name="theme-color" content="#40160D" />
+    <meta name="robots" content="noindex, follow" />
+
+    {/* The bare root is a doorway, never the indexed page. Crawlers get sent to
+        the German version and both alternates are declared here as well. */}
+    <link rel="canonical" href={de} />
+    <link rel="alternate" hreflang="de" href={de} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="x-default" href={de} />
+
+    {/*
+      Detection is a default, never a lock:
+        1. a stored manual choice always wins;
+        2. otherwise the browser's language decides, with gsw (Swiss German)
+           counted as German — this is the market;
+        3. explicit /de and /en URLs never reach this file, so a link sent to a
+           German prospect opens in German whatever their phone is set to.
+      Runs in <head> before any paint, so nobody sees the wrong language flash.
+    */}
+    <script is:inline>
+      (function () {
+        var target = null;
+        try {
+          var stored = localStorage.getItem('rmd-lang');
+          if (stored === 'de' || stored === 'en') target = '/' + stored;
+        } catch (e) {}
+        if (!target) {
+          var l = (navigator.language || 'de').toLowerCase();
+          target = l.indexOf('de') === 0 || l.indexOf('gsw') === 0 ? '/de' : '/en';
+        }
+        location.replace(target);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/de" /></noscript>
+  </head>
+  <body style="background:#40160d;color:#fff">
+    <noscript>
+      <p style="font-family:system-ui;padding:2rem">
+        <a href="/de" style="color:#fff">Deutsch</a> ·
+        <a href="/en" style="color:#fff">English</a>
+      </p>
+    </noscript>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookingPage from '../../components/BookingPage.astro';
+import { getContent } from '../../i18n/content';
+
+const t = getContent('en');
+---
+
+<Base locale="en" page="book" title={t.book.title} description={t.book.description}>
+  <BookingPage locale="en" />
+</Base>

@@ -1,0 +1,32 @@
+---
+import { ROUTES, type Locale } from '../config';
+import { getContent } from '../i18n/content';
+import BookingForm from './BookingForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getContent(locale);
+---
+
+<section class="mx-auto max-w-[900px] px-5 pt-14 pb-24 lg:px-8 lg:pt-20 lg:pb-32">
+  <h1 class="display max-w-[12ch] text-[clamp(2.5rem,10vw,4.5rem)]">
+    {t.book.h1}
+  </h1>
+
+  {/* The button said "Book now", so the page opens with what booking means
+      here and how fast the reply comes — not a generic contact blurb. */}
+  <p class="mt-8 max-w-[54ch] text-bone-muted lg:text-lg">{t.book.promise}</p>
+
+  <hr class="rule mt-12" />
+
+  <BookingForm locale={locale} />
+
+  <a
+    href={ROUTES[locale].home}
+    class="mt-16 inline-flex min-h-11 items-center text-sm text-bone-muted transition-colors duration-200 hover:text-bone"
+  >
+    ← {t.book.backHome}
+  </a>
+</section>

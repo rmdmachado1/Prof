@@ -1,0 +1,391 @@
+---
+import { CONTACT_EMAIL, FORM_ACTION, FORMSPREE_ID, type Locale } from '../config';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getContent(locale);
+const f = t.book.fields;
+---
+
+<form
+  data-booking-form
+  action={FORM_ACTION}
+  method="POST"
+  novalidate
+  data-ajax={FORMSPREE_ID ? 'true' : 'false'}
+  class="mt-12 lg:mt-16"
+>
+  <input type="hidden" name="_subject" value={`Buchung — ${locale.toUpperCase()}`} />
+  <input type="hidden" name="_language" value={locale} />
+
+  <div class="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
+    {/* 1 — name */}
+    <div class="field">
+      <label for="name">{f.name.label}</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        aria-describedby="name-error"
+      />
+      <p class="err" id="name-error" data-error hidden>{f.name.error}</p>
+    </div>
+
+    {/* 2 — business */}
+    <div class="field">
+      <label for="business">{f.business.label}</label>
+      <input
+        id="business"
+        name="business"
+        type="text"
+        autocomplete="organization"
+        required
+        aria-describedby="business-error"
+      />
+      <p class="err" id="business-error" data-error hidden>{f.business.error}</p>
+    </div>
+
+    {/* 3 — email */}
+    <div class="field">
+      <label for="email">{f.email.label}</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        required
+        aria-describedby="email-error"
+      />
+      <p class="err" id="email-error" data-error hidden>{f.email.error}</p>
+    </div>
+
+    {/* 4 — current website, optional */}
+    <div class="field">
+      <label for="website">
+        {f.website.label}
+        <span class="optional">{f.website.optional}</span>
+      </label>
+      <input
+        id="website"
+        name="website"
+        type="url"
+        inputmode="url"
+        autocomplete="url"
+        placeholder="https://"
+        aria-describedby="website-hint"
+      />
+      <p class="hint" id="website-hint">{f.website.hint}</p>
+    </div>
+  </div>
+
+  {/* 5 — what they need. A small set of options beats an open box they have
+      to think about. */}
+  <fieldset class="mt-10" aria-describedby="need-error">
+    <legend>{f.need.label}</legend>
+    <div class="mt-4 grid gap-2 sm:grid-cols-2">
+      {
+        f.need.options.map((opt, i) => (
+          <label class="choice">
+            <input type="radio" name="need" value={opt} required={i === 0} />
+            <span>{opt}</span>
+          </label>
+        ))
+      }
+    </div>
+    <p class="err" id="need-error" data-error hidden>{f.need.error}</p>
+  </fieldset>
+
+  {/* 6 — anything else, optional */}
+  <div class="field mt-10">
+    <label for="notes">
+      {f.notes.label}
+      <span class="optional">{f.notes.optional}</span>
+    </label>
+    <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"
+    ></textarea>
+    <p class="hint" id="notes-hint">{f.notes.hint}</p>
+  </div>
+
+  {/* 7 — budget bands, never a number input */}
+  <fieldset class="mt-10" aria-describedby="budget-error">
+    <legend>{f.budget.label}</legend>
+    <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        f.budget.options.map((opt, i) => (
+          <label class="choice">
+            <input type="radio" name="budget" value={opt} required={i === 0} />
+            <span>{opt}</span>
+          </label>
+        ))
+      }
+    </div>
+    <p class="err" id="budget-error" data-error hidden>{f.budget.error}</p>
+  </fieldset>
+
+  <div class="mt-12 flex flex-col gap-5">
+    {/* Same words as the button that brought them here. */}
+    <button
+      type="submit"
+      class="btn-primary self-start"
+      data-submit
+      data-sending={t.book.submitting}
+    >
+      <span data-submit-label>{t.book.submit}</span>
+    </button>
+
+    {/* Visible fallback, in case the form fails. */}
+    <p class="text-sm text-bone-muted">
+      {t.book.fallback}
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        class="text-bone underline decoration-hairline-strong underline-offset-4 hover:decoration-bone"
+      >
+        {CONTACT_EMAIL}
+      </a>
+    </p>
+  </div>
+
+  <p class="err mt-6" data-form-error hidden role="alert">
+    <strong class="block text-bone">{t.book.error.heading}</strong>
+    {t.book.error.body}
+    <a href={`mailto:${CONTACT_EMAIL}`} class="text-bone underline">{CONTACT_EMAIL}</a>
+  </p>
+</form>
+
+{/* Never a bare "Thanks." — states what happens next and when. */}
+<div data-booking-success hidden class="mt-12 border border-hairline p-8 lg:p-12">
+  <h2 class="display text-[clamp(1.75rem,6vw,2.75rem)]">{t.book.success.heading}</h2>
+  <p class="mt-6 max-w-[52ch] text-bone-muted">{t.book.success.body}</p>
+  <p class="mt-4 max-w-[52ch] text-sm text-bone-muted">
+    {t.book.success.spam}
+    <a
+      href={`mailto:${CONTACT_EMAIL}`}
+      class="text-bone underline decoration-hairline-strong underline-offset-4"
+    >
+      {CONTACT_EMAIL}
+    </a>.
+  </p>
+</div>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+  .field label,
+  legend {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-bone-muted);
+  }
+  .optional {
+    margin-inline-start: 0.5rem;
+    opacity: 0.6;
+    text-transform: none;
+    letter-spacing: 0.08em;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='url'],
+  textarea {
+    margin-top: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 1rem;
+    background: transparent;
+    border: 1px solid var(--color-hairline-strong);
+    color: var(--color-bone);
+    font: inherit;
+    transition: border-color 180ms var(--ease-physical);
+  }
+  textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--color-bone-muted);
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--color-bone);
+  }
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--color-bone);
+    border-left-width: 3px;
+  }
+  ::placeholder {
+    color: var(--color-bone-muted);
+    opacity: 0.5;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Whole row is the tap target, comfortably past 44px. */
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-hairline);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--color-bone);
+    transition:
+      border-color 180ms var(--ease-physical),
+      background-color 180ms var(--ease-physical);
+  }
+  .choice:hover {
+    border-color: var(--color-bone-muted);
+    background: var(--color-oxblood-raised);
+  }
+  .choice:has(input:checked) {
+    border-color: var(--color-bone);
+    background: var(--color-oxblood-raised);
+  }
+  .choice input {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: 50%;
+  }
+  .choice input:checked {
+    border-color: var(--color-bone);
+    box-shadow: inset 0 0 0 3px var(--color-oxblood-raised);
+    background: var(--color-bone);
+  }
+
+  .hint,
+  .err {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+  }
+  .hint {
+    color: var(--color-bone-muted);
+    opacity: 0.75;
+  }
+  .err {
+    color: var(--color-bone);
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--color-bone);
+  }
+
+  [data-submit][aria-disabled='true'] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-booking-form]');
+  const success = document.querySelector<HTMLElement>('[data-booking-success]');
+
+  if (form && success) {
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const formError = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const sendingText = submit.dataset.sending ?? '';
+    const idleText = submitLabel.textContent ?? '';
+
+    const groupOf = (el: HTMLElement) => el.closest('.field, fieldset');
+    const errorFor = (el: HTMLElement) =>
+      groupOf(el)?.querySelector<HTMLElement>('[data-error]') ?? null;
+
+    /** A control is valid when the browser says so — types and `required` are
+     *  already on the markup, so this needs no parallel rule set. */
+    const check = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const ok = el.checkValidity();
+      const err = errorFor(el);
+      if (err) err.hidden = ok;
+      if (el.type === 'radio') {
+        groupOf(el)
+          ?.querySelectorAll('input[type=radio]')
+          .forEach((r) => r.setAttribute('aria-invalid', String(!ok)));
+      } else {
+        el.setAttribute('aria-invalid', String(!ok));
+      }
+      return ok;
+    };
+
+    const controls = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        'input:not([type=hidden]), textarea'
+      )
+    );
+
+    for (const el of controls) {
+      // Validate on blur, not on every keystroke. Once someone has seen an
+      // error, switch that one field to live feedback so it can clear itself.
+      el.addEventListener('blur', () => {
+        check(el);
+        el.dataset.touched = 'true';
+      });
+      const live = () => {
+        if (el.dataset.touched) check(el);
+      };
+      el.addEventListener('input', live);
+      el.addEventListener('change', () => {
+        el.dataset.touched = 'true';
+        check(el);
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      const allOk = controls.map(check).every(Boolean);
+      if (!allOk) {
+        e.preventDefault();
+        const firstBad = controls.find((c) => !c.checkValidity());
+        firstBad?.focus();
+        firstBad?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+
+      // Without a configured endpoint the action is a mailto: — let the
+      // browser handle it natively rather than swallowing the enquiry.
+      if (form.dataset.ajax !== 'true') return;
+
+      e.preventDefault();
+      formError.hidden = true;
+      submit.setAttribute('aria-disabled', 'true');
+      submitLabel.textContent = sendingText || idleText;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        success.hidden = false;
+        success.setAttribute('tabindex', '-1');
+        success.focus();
+        success.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } catch {
+        formError.hidden = false;
+        submit.removeAttribute('aria-disabled');
+        submitLabel.textContent = idleText;
+        formError.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    });
+  }
+</script>

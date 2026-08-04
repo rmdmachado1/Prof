@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { getContent } from '../../i18n/content';
+
+const t = getContent('de');
+---
+
+<Base locale="de" page="home" title={t.meta.title} description={t.meta.description}>
+  <Home locale="de" />
+</Base>

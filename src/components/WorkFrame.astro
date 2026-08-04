@@ -1,0 +1,279 @@
+---
+import type { Locale } from '../config';
+import { getContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getContent(locale);
+---
+
+{/*
+  The logo's device is letterforms breaking out of a thin square frame. This is
+  that, at page scale: a hairline square, and the recording crossing its left
+  and right edges while the square's top and bottom rules stay clear above and
+  below. The work occludes the brand chrome — never the other way round, and
+  never tinted to match it. Warm frame, cold work, hard edge between them.
+*/}
+<div class="work-stage" data-work-stage>
+  <div class="work-square" aria-hidden="true">
+    <span class="edge edge-t" data-edge></span>
+    <span class="edge edge-b" data-edge></span>
+    <span class="edge edge-l" data-edge></span>
+    <span class="edge edge-r" data-edge></span>
+
+    {/* Labels sit on the rules and interrupt them, the way the letterforms
+        interrupt the square in the mark. */}
+    <span class="edge-label edge-label-t">leoblendz.ch</span>
+    <span class="edge-label edge-label-b">00:12</span>
+  </div>
+
+  {/* The control lives on the frame, not over the recording: the client's work
+      never gets a button sitting on top of it. It breaks the bottom rule the
+      way the labels break the top one.
+      Always visible — WCAG 2.2.2 requires a pause mechanism for content that
+      autoplays for longer than five seconds, and this reel runs twelve. */}
+  <button
+    type="button"
+    data-work-play
+    data-pause-label={t.work.pauseLabel}
+    class="work-play"
+    aria-label={t.work.playLabel}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-3.5 w-3.5 fill-current">
+      <path data-work-icon d="M8 5v14l11-7z"></path>
+    </svg>
+    <span data-work-play-text>{t.work.playLabel}</span>
+  </button>
+
+  <figure class="work-media">
+    <video
+      data-work-video
+      class="block h-full w-full bg-oxblood-deep object-cover"
+      poster="/media/leoblendz-poster.jpg"
+      width="1600"
+      height="922"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      controls
+      aria-label={t.work.videoAlt}
+    >
+      <source src="/media/leoblendz.webm" type="video/webm" />
+      <source src="/media/leoblendz.mp4" type="video/mp4" />
+    </video>
+  </figure>
+</div>
+
+<p class="work-caption">{t.work.videoCaption}</p>
+
+<style>
+  /* The square is proportioned so the recording always crosses its verticals
+     and never its horizontals: video height < square side < video width. */
+  .work-stage {
+    --w: 100vw;
+    /* Must stay between the recording's height (0.576w) and its width, so the
+       video always crosses the verticals and never the horizontals. */
+    --s: calc(var(--w) * 0.72);
+    position: relative;
+    width: var(--w);
+    height: var(--s);
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .work-stage {
+      --w: min(1000px, 100vw - 8rem);
+    }
+  }
+
+  .work-square {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .edge {
+    position: absolute;
+    background: var(--color-hairline);
+    transition: transform 520ms var(--ease-physical);
+  }
+  .edge-t,
+  .edge-b {
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: scaleX(0);
+  }
+  .edge-l,
+  .edge-r {
+    top: 0;
+    width: 1px;
+    height: 100%;
+    transform: scaleY(0);
+  }
+  .edge-t {
+    top: 0;
+  }
+  .edge-b {
+    bottom: 0;
+  }
+  .edge-l {
+    left: 0;
+  }
+  .edge-r {
+    right: 0;
+  }
+
+  /* Drawn once, when the section arrives. */
+  :global(.is-in) .edge-t,
+  :global(.is-in) .edge-b {
+    transform: scaleX(1);
+  }
+  :global(.is-in) .edge-l,
+  :global(.is-in) .edge-r {
+    transform: scaleY(1);
+  }
+
+  .edge-label {
+    position: absolute;
+    left: 1.25rem;
+    padding-inline: 0.5rem;
+    background: var(--color-oxblood);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-bone-muted);
+    white-space: nowrap;
+  }
+  .edge-label-t {
+    top: 0;
+    transform: translateY(-50%);
+  }
+  .edge-label-b {
+    bottom: 0;
+    transform: translateY(50%);
+  }
+  /* German runs long: on a narrow phone "Aufnahme abspielen" and the duration
+     end up shoulder to shoulder on the same rule. The control wins. */
+  @media (max-width: 479px) {
+    .edge-label-b {
+      display: none;
+    }
+  }
+
+  /* The recording, above the frame. */
+  .work-media {
+    position: relative;
+    z-index: 1;
+    width: var(--w);
+    aspect-ratio: 1600 / 922;
+    margin: 0;
+    background: var(--color-oxblood-deep);
+  }
+
+  .work-play {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    /* Mirrors the duration label at the other end of the same rule. */
+    right: calc((var(--w) - var(--s)) / 2 + 1.25rem);
+    transform: translateY(50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    background: var(--color-oxblood);
+    border: 1px solid var(--color-hairline-strong);
+    color: var(--color-bone);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      border-color 180ms var(--ease-physical),
+      background-color 180ms var(--ease-physical);
+  }
+  .work-play:hover {
+    border-color: var(--color-bone);
+    background: var(--color-oxblood-raised);
+  }
+
+  .work-caption {
+    margin-top: 3rem;
+    padding-inline: 1.25rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--color-bone-muted);
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-work-stage]');
+  const video = document.querySelector<HTMLVideoElement>('[data-work-video]');
+  const play = document.querySelector<HTMLButtonElement>('[data-work-play]');
+
+  if (stage && video && play) {
+    // Native controls are the no-JS fallback. Now that JS is running, take over.
+    video.removeAttribute('controls');
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const small = matchMedia('(max-width: 767px)');
+    // On phones and under reduced-motion the poster stands still until asked.
+    const mayAutoplay = () => !reduced.matches && !small.matches;
+
+    const playLabel = play.getAttribute('aria-label') ?? '';
+    const pauseLabel = play.dataset.pauseLabel ?? playLabel;
+    const text = play.querySelector('[data-work-play-text]');
+    const icon = play.querySelector('[data-work-icon]');
+    const PLAY_D = 'M8 5v14l11-7z';
+    const PAUSE_D = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z';
+
+    // The control never hides: a reader needs to be able to stop the reel at
+    // any point, not only while it happens to be paused.
+    const sync = () => {
+      const label = video.paused ? playLabel : pauseLabel;
+      play.setAttribute('aria-label', label);
+      if (text) text.textContent = label;
+      icon?.setAttribute('d', video.paused ? PLAY_D : PAUSE_D);
+    };
+
+    play.addEventListener('click', () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+      sync();
+    });
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+
+    // Playback follows visibility: it costs nothing while off-screen, which is
+    // the behaviour that backs up the performance claim this page is making.
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            stage.classList.add('is-in');
+            if (mayAutoplay()) video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(stage);
+    sync();
+  }
+</script>
