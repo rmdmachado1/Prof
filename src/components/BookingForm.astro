@@ -8,17 +8,35 @@ interface Props {
 const { locale } = Astro.props;
 const t = getContent(locale);
 const f = t.book.fields;
+const subject =
+  locale === 'de' ? 'Buchungsanfrage über realmediadesign.com' : 'Booking enquiry via realmediadesign.com';
+
+/** Field name → visible label, so a mailto-delivered enquiry arrives readable
+ *  in the reader's own language rather than as raw input names. */
+const labels = JSON.stringify({
+  name: f.name.label,
+  business: f.business.label,
+  email: f.email.label,
+  website: f.website.label,
+  need: f.need.label,
+  notes: f.notes.label,
+  budget: f.budget.label,
+});
 ---
 
 <form
   data-booking-form
   action={FORM_ACTION}
   method="POST"
+  {...(FORMSPREE_ID ? {} : { enctype: 'text/plain' })}
   novalidate
   data-ajax={FORMSPREE_ID ? 'true' : 'false'}
+  data-mailto={`mailto:${CONTACT_EMAIL}`}
+  data-subject={subject}
+  data-labels={labels}
   class="mt-12 lg:mt-16"
 >
-  <input type="hidden" name="_subject" value={`Buchung — ${locale.toUpperCase()}`} />
+  <input type="hidden" name="_subject" value={subject} />
   <input type="hidden" name="_language" value={locale} />
 
   <div class="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
@@ -158,20 +176,32 @@ const f = t.book.fields;
   </p>
 </form>
 
-{/* Never a bare "Thanks." — states what happens next and when. */}
-<div data-booking-success hidden class="mt-12 border border-hairline p-8 lg:p-12">
-  <h2 class="display text-[clamp(1.75rem,6vw,2.75rem)]">{t.book.success.heading}</h2>
-  <p class="mt-6 max-w-[52ch] text-bone-muted">{t.book.success.body}</p>
-  <p class="mt-4 max-w-[52ch] text-sm text-bone-muted">
-    {t.book.success.spam}
-    <a
-      href={`mailto:${CONTACT_EMAIL}`}
-      class="text-bone underline decoration-hairline-strong underline-offset-4"
-    >
-      {CONTACT_EMAIL}
-    </a>.
-  </p>
-</div>
+{/* Never a bare "Thanks." — states what happens next and when. One panel per
+    delivery route, because "we got it" and "your mail client has it" are not
+    the same promise and must not use the same words. */}
+{
+  (
+    [
+      ['data-booking-success', t.book.success],
+      ['data-booking-mailto', t.book.mailto],
+    ] as const
+  ).map(([attr, copy]) => (
+    <div {...{ [attr]: true }} hidden class="mt-12 border border-hairline p-8 lg:p-12">
+      <h2 class="display text-[clamp(1.75rem,6vw,2.75rem)]">{copy.heading}</h2>
+      <p class="mt-6 max-w-[52ch] text-bone-muted">{copy.body}</p>
+      <p class="mt-4 max-w-[52ch] text-sm text-bone-muted">
+        {copy.spam}{' '}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          class="text-bone underline decoration-hairline-strong underline-offset-4"
+        >
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </p>
+    </div>
+  ))
+}
 
 <style>
   .field {
@@ -298,8 +328,9 @@ const f = t.book.fields;
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-booking-form]');
   const success = document.querySelector<HTMLElement>('[data-booking-success]');
+  const mailtoPanel = document.querySelector<HTMLElement>('[data-booking-mailto]');
 
-  if (form && success) {
+  if (form && success && mailtoPanel) {
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
     const formError = form.querySelector<HTMLElement>('[data-form-error]')!;
@@ -359,11 +390,33 @@ const f = t.book.fields;
         return;
       }
 
-      // Without a configured endpoint the action is a mailto: — let the
-      // browser handle it natively rather than swallowing the enquiry.
-      if (form.dataset.ajax !== 'true') return;
-
       e.preventDefault();
+
+      const reveal = (panel: HTMLElement) => {
+        form.hidden = true;
+        panel.hidden = false;
+        panel.setAttribute('tabindex', '-1');
+        panel.focus();
+        panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      };
+
+      // With no endpoint configured the enquiry still has to go somewhere, so
+      // it is handed to the visitor's mail programme already filled in. The
+      // form works on day one; pasting a Formspree ID only makes it quieter.
+      if (form.dataset.ajax !== 'true') {
+        const data = new FormData(form);
+        const labels: Record<string, string> = JSON.parse(form.dataset.labels ?? '{}');
+        const body = [...data.entries()]
+          .filter(([k]) => !k.startsWith('_'))
+          .map(([k, v]) => `${labels[k] ?? k}: ${v}`)
+          .join('\n');
+        location.href =
+          `${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject ?? '')}` +
+          `&body=${encodeURIComponent(body)}`;
+        reveal(mailtoPanel);
+        return;
+      }
+
       formError.hidden = true;
       submit.setAttribute('aria-disabled', 'true');
       submitLabel.textContent = sendingText || idleText;
@@ -375,11 +428,7 @@ const f = t.book.fields;
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error(String(res.status));
-        form.hidden = true;
-        success.hidden = false;
-        success.setAttribute('tabindex', '-1');
-        success.focus();
-        success.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        reveal(success);
       } catch {
         formError.hidden = false;
         submit.removeAttribute('aria-disabled');

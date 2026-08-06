@@ -204,6 +204,13 @@ export const content = {
         body: 'Wir haben Ihre Anfrage. Sie bekommen innerhalb von 24 Stunden eine E-Mail mit zwei bis drei Terminvorschlägen für ein Gespräch von dreissig Minuten.',
         spam: 'Falls nichts ankommt, schauen Sie bitte im Spam-Ordner nach oder schreiben Sie direkt an',
       },
+      // Shown when no form endpoint is configured: the answers are handed to
+      // the visitor's mail programme instead, already filled in.
+      mailto: {
+        heading: 'Fast geschickt.',
+        body: 'Ihre Angaben stehen fertig in Ihrem E-Mail-Programm. Klicken Sie dort auf Senden — dann melden wir uns innerhalb von 24 Stunden.',
+        spam: 'Nichts passiert? Schreiben Sie uns direkt an',
+      },
       error: {
         heading: 'Das hat nicht geklappt.',
         body: 'Die Übermittlung ist fehlgeschlagen. Bitte versuchen Sie es nochmals oder schreiben Sie uns direkt an',
@@ -399,6 +406,13 @@ export const content = {
         heading: 'Booked.',
         body: 'We have your enquiry. You’ll get an email within 24 hours with two or three times for a thirty-minute conversation.',
         spam: 'If nothing arrives, check your spam folder or write directly to',
+      },
+      // Shown when no form endpoint is configured: the answers are handed to
+      // the visitor's mail programme instead, already filled in.
+      mailto: {
+        heading: 'Almost sent.',
+        body: 'Your answers are sitting ready in your email programme. Hit send there and we’ll reply within 24 hours.',
+        spam: 'Nothing happened? Write to us directly at',
       },
       error: {
         heading: 'That didn’t go through.',

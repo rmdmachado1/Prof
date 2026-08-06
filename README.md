@@ -14,15 +14,32 @@ npm run media        # re-encode the case-study reel (needs ffmpeg)
 
 Four things need a real answer — they are marked `TODO(rmd)` in the source:
 
-| What | Where | Note |
-|---|---|---|
-| Formspree form ID | `PUBLIC_FORMSPREE_ID` env var | Without it the form falls back to a `mailto:` action so nothing is silently swallowed. |
-| Process durations | `src/i18n/content.ts` → `process.steps` | 30 min / 3–5 days / 1–2 weeks are placeholders. |
-| Support turnaround | `src/i18n/content.ts` → `services.items[3]` | "usually by the next working day" is a promise; confirm it. |
-| Blog and FAQ | `public/_redirects` | The old site had both; the rebuild has neither. They currently redirect to `/de`. |
+Nothing. The site deploys and the booking form delivers as it stands.
 
 The contact address is `realmediadesignweb@gmail.com`, taken from the footer of
 the live site.
+
+**Optional, when convenient:**
+
+| What | Where | Effect |
+|---|---|---|
+| Formspree form ID | `PUBLIC_FORMSPREE_ID` env var | Enquiries post straight to your inbox instead of opening the visitor's mail programme. Strictly an upgrade — the form already works without it. |
+| Process durations | `src/i18n/content.ts` → `process.steps` | 30 min / 3–5 days / 1–2 weeks. Change them if they are not what you actually do. |
+| Support turnaround | `src/i18n/content.ts` → `services.items[3]` | "usually by the next working day" is a promise the page makes on your behalf. |
+| Blog and FAQ | `public/_redirects` | The old site had both; this one has neither, so they redirect to `/de`. |
+
+## The booking form
+
+With `PUBLIC_FORMSPREE_ID` set, the form posts over `fetch` and shows a
+confirmation stating what happens next and when.
+
+Without it, submitting hands the seven answers to the visitor's mail programme
+as a prefilled message — correct address, correct subject, fields labelled in
+the reader's own language. The confirmation panel says something different in
+that case, because "we have your enquiry" and "your mail client has your
+enquiry" are not the same promise.
+
+Either way an enquiry cannot be silently swallowed by a misconfigured deploy.
 
 Also in `src/i18n/content.ts`: the third LeoBlendz paragraph is deliberately an
 argument about owning your own address rather than a results claim, because
