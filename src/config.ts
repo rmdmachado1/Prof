@@ -4,9 +4,9 @@
  * be a one-line edit, not a search across templates.
  */
 
-// TODO(rmd): confirm — used in the footer, the booking page fallback and the
-// success message. Placeholder until confirmed.
-export const CONTACT_EMAIL = 'hallo@realmediadesign.com';
+// Read off the footer of the live site. Used in the footer, the booking page
+// fallback and the success message.
+export const CONTACT_EMAIL = 'realmediadesignweb@gmail.com';
 
 // Formspree form ID. Set PUBLIC_FORMSPREE_ID in the deploy environment; the
 // form falls back to a mailto: action if it is missing, so a misconfigured

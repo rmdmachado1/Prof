@@ -8,7 +8,39 @@
 /de/book             /de/buchen   301
 /en/buchen           /en/book     301
 
-# TODO(rmd): replace with explicit one-to-one mappings once the indexed URLs
-# from the Base44 site are known. Until then anything else that was previously
-# indexed lands on the German home page rather than a 404.
+# --- Carried over from the Base44 site -------------------------------------
+# Its navigation was: Arbeit · Prozess · Blog · Über uns · FAQ · Projekt starten.
+# The exact slugs behind those labels are unconfirmed, so each label is covered
+# in its likely spellings. A rule for a path that never existed simply never
+# fires, so the extra variants cost nothing.
+
+/arbeit              /de#work     301
+/arbeiten            /de#work     301
+/work                /de#work     301
+/projekte            /de#work     301
+
+/prozess             /de#process  301
+/prozesse            /de#process  301
+/process             /de#process  301
+
+# "Über uns" is closest to the new Why RMD section — same argument, same job.
+/ueber-uns           /de#why      301
+/uber-uns            /de#why      301
+/ueberuns            /de#why      301
+/about               /de#why      301
+
+# "Projekt starten" was the old primary CTA; "Jetzt buchen" replaces it.
+/projekt-starten     /de/buchen   301
+/kontakt             /de/buchen   301
+/contact             /de/buchen   301
+/start               /de/buchen   301
+
+# TODO(rmd): the rebuild has no blog and no FAQ. These send that traffic to the
+# home page, which is better than a 404 but loses the content. If either was
+# pulling real search traffic, the pages need rebuilding rather than redirecting.
+/blog                /de          301
+/blog/*              /de          301
+/faq                 /de          301
+
+# Backstop for anything not listed above.
 /*                   /de          301

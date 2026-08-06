@@ -16,17 +16,22 @@ Four things need a real answer — they are marked `TODO(rmd)` in the source:
 
 | What | Where | Note |
 |---|---|---|
-| Contact email | `src/config.ts` | Currently `hallo@realmediadesign.com`. Used in the footer, the booking fallback and the success message. |
 | Formspree form ID | `PUBLIC_FORMSPREE_ID` env var | Without it the form falls back to a `mailto:` action so nothing is silently swallowed. |
 | Process durations | `src/i18n/content.ts` → `process.steps` | 30 min / 3–5 days / 1–2 weeks are placeholders. |
 | Support turnaround | `src/i18n/content.ts` → `services.items[3]` | "usually by the next working day" is a promise; confirm it. |
+| Blog and FAQ | `public/_redirects` | The old site had both; the rebuild has neither. They currently redirect to `/de`. |
+
+The contact address is `realmediadesignweb@gmail.com`, taken from the footer of
+the live site.
 
 Also in `src/i18n/content.ts`: the third LeoBlendz paragraph is deliberately an
 argument about owning your own address rather than a results claim, because
 there is no data to back a results claim. Replace it if real numbers exist.
 
-`public/_redirects` ends with a catch-all to `/de`. Replace it with explicit
-one-to-one mappings once the indexed URLs from the old Base44 site are known.
+`public/_redirects` maps the old navigation — Arbeit, Prozess, Blog, Über uns,
+FAQ, Projekt starten — onto the new structure, covering the likely slug
+spellings since the exact paths were never confirmed. A catch-all to `/de`
+backs it up. Tighten it if the real URL list turns up.
 
 ## Language routing
 
