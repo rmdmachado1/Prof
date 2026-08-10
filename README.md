@@ -120,3 +120,25 @@ Pages) before cutting DNS over.
 Netlify picks up `netlify.toml`: build `npm run build`, publish `dist`, Node 22,
 and `NPM_FLAGS="--omit=dev"` so the Playwright/Lighthouse harness is not installed
 on the build machine.
+
+## Before this replaces the live site
+
+Two legal pages are missing and are not optional in Switzerland:
+
+- **Impressum** — required for a commercial site. Name, address, email.
+- **Datenschutzerklärung** — the booking form collects personal data, which
+  brings it under the revised Swiss FADP (and the GDPR for EU visitors). It needs
+  to say what is collected, why, where it is processed (Netlify, US), and how long
+  it is kept.
+
+Both need to exist in German and English and be linked from the footer. I have not
+written them because the content is legal rather than editorial — but the site
+should not go live on the domain without them.
+
+Also outstanding:
+
+- Confirm `hallo@realmediadesign.com` is the address you want on the site (it is
+  currently assumed, in `src/i18n/content.ts`).
+- Confirm the LeoBlendz live domain is `leoblendz.ch`.
+- Confirm the timelines in the process section (20 min call, 3–5 day draft,
+  1–2 week build) are ones you will actually hold to.

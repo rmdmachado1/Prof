@@ -195,7 +195,6 @@ const de = {
   footer: {
     tagline: "Webentwicklung · Schweiz",
     rights: "Alle Rechte vorbehalten.",
-    imprint: "Impressum",
     navLabel: "Fusszeile",
   },
 
@@ -440,7 +439,6 @@ const en: DeepReadonlyShapeOf<typeof de> = {
   footer: {
     tagline: "Web development · Switzerland",
     rights: "All rights reserved.",
-    imprint: "Imprint",
     navLabel: "Footer",
   },
 

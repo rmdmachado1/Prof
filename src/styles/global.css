@@ -229,11 +229,6 @@ a {
   color: var(--color-bone-muted);
 }
 
-.prose-block {
-  max-width: var(--measure);
-  color: var(--color-bone-muted);
-}
-
 .numeral {
   font-family: var(--font-display);
   font-optical-sizing: none;
