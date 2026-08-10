@@ -1,0 +1,78 @@
+---
+import { t, ROUTES, EMAIL, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<section class="close">
+  <div class="shell">
+    <div class="close-inner">
+      <h2 class="display-l">{c.close.heading}</h2>
+      <p class="close-body">{c.close.body}</p>
+
+      <div class="close-actions">
+        <a class="btn btn-primary" href={ROUTES[locale].book}>{c.cta.primary}</a>
+        <span class="close-or">
+          <span class="label">{c.close.emailLabel}</span>
+          <a class="close-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .close {
+    background: var(--color-oxblood-deep);
+    border-top: 1px solid var(--hairline);
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .close-inner {
+    max-width: 44rem;
+  }
+
+  .close-body {
+    margin-top: 1.5rem;
+    color: var(--color-bone-muted);
+    max-width: 52ch;
+  }
+
+  .close-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  .close-or {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .close-email {
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 2px;
+    align-self: flex-start;
+    transition: border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .close-email:hover {
+    border-color: var(--color-bone);
+  }
+
+  @media (min-width: 40rem) {
+    .close-actions {
+      flex-direction: row;
+      align-items: center;
+      gap: 2.5rem;
+    }
+  }
+</style>

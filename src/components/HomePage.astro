@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "./Hero.astro";
+import Work from "./Work.astro";
+import Services from "./Services.astro";
+import Process from "./Process.astro";
+import Why from "./Why.astro";
+import CloseBlock from "./CloseBlock.astro";
+import { t, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<Base
+  locale={locale}
+  pageKey="home"
+  title={c.meta.title}
+  description={c.meta.description}
+>
+  <Hero locale={locale} />
+  <Work locale={locale} />
+  <Services locale={locale} />
+  <Process locale={locale} />
+  <Why locale={locale} />
+  <CloseBlock locale={locale} />
+</Base>

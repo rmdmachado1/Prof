@@ -1,0 +1,524 @@
+---
+import { existsSync } from "node:fs";
+import SectionHead from "./SectionHead.astro";
+import { t, CASE_URL, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+
+/* The encoded video is dropped into public/video/. Until it is there the frame
+   renders with a placeholder at the same aspect ratio, so the layout being
+   reviewed is the real one. */
+const hasVideo = existsSync("public/video/leoblendz.mp4");
+const hasPoster = existsSync("public/video/leoblendz-poster.jpg");
+---
+
+<section class="section" aria-labelledby={c.work.headingId}>
+  <div class="shell">
+    <SectionHead
+      index={c.work.index}
+      label={c.work.label}
+      aside={c.work.meta}
+    />
+
+    {/* One <article> per case. A second and a third drop in here unchanged. */}
+    <article class="case">
+      <div class="case-media">
+        <div class="media-stack">
+        <div class="frame" data-frame>
+          <span class="edge edge-t" aria-hidden="true"></span>
+          <span class="edge edge-r" aria-hidden="true"></span>
+          <span class="edge edge-b" aria-hidden="true"></span>
+          <span class="edge edge-l" aria-hidden="true"></span>
+
+          {/* The device crosses the frame top and bottom — the logo's letterforms
+              breaking their box, applied to the work. */}
+          <div class="device">
+            <div class="screen">
+              {
+                hasVideo ? (
+                  <video
+                    data-video
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster={hasPoster ? "/video/leoblendz-poster.jpg" : undefined}
+                    width="390"
+                    height="844"
+                    aria-label={c.work.videoLabel}
+                  >
+                    <source src="/video/leoblendz.webm" type="video/webm" />
+                    <source src="/video/leoblendz.mp4" type="video/mp4" />
+                  </video>
+                ) : (
+                  <div class="placeholder" role="img" aria-label={c.work.videoLabel}>
+                    <span class="placeholder-note">leoblendz.mov</span>
+                  </div>
+                )
+              }
+            </div>
+
+            {
+              hasVideo && (
+                <button
+                  class="playpause"
+                  type="button"
+                  data-playpause
+                  data-label-play={c.work.play}
+                  data-label-pause={c.work.pause}
+                  aria-pressed="false"
+                >
+                  <span class="pp-icon" aria-hidden="true" />
+                  <span class="visually-hidden" data-pp-label>
+                    {c.work.play}
+                  </span>
+                </button>
+              )
+            }
+          </div>
+        </div>
+
+        {/* Turns 28 silent seconds into a named account of what was built. */}
+        <ol class="rail" data-rail aria-label={c.work.chaptersLabel}>
+          {
+            c.work.chapters.map((ch, i) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={["chapter", i === 0 && "is-active"]}
+                  data-at={ch.at}
+                  disabled={!hasVideo}
+                  aria-current={i === 0 ? "true" : undefined}
+                >
+                  <span class="dot" aria-hidden="true" />
+                  <span class="time">{ch.time}</span>
+                  <span class="name">{ch.name}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+        </div>
+      </div>
+
+      <div class="case-text">
+        <h2 class="display-l" id={c.work.headingId}>{c.work.heading}</h2>
+        <hr class="rule case-divider" />
+
+        {
+          c.work.blocks.map((b) => (
+            <div class="case-block">
+              <h3 class="case-block-title">{b.title}</h3>
+              <p class="case-block-body">{b.body}</p>
+            </div>
+          ))
+        }
+
+        {/* A site a prospect can open beats a testimonial we do not have. */}
+        <a class="live" href={CASE_URL} rel="noopener noreferrer" target="_blank">
+          <span class="live-host">{c.work.liveHost}</span>
+          <span class="live-label">
+            {c.work.liveLabel}
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-frame]").forEach((frame) => {
+    const wrap = frame.closest(".case-media")!;
+    const video = wrap.querySelector<HTMLVideoElement>("[data-video]");
+    const chapters = Array.from(
+      wrap.querySelectorAll<HTMLButtonElement>(".chapter"),
+    );
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const small = matchMedia("(max-width: 47.99rem)");
+
+    /* Frame draws itself, then the video wipes in. Scroll-scrubbing was
+       rejected: it janks, it is expensive, and iOS Safari handles it badly. */
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            frame.classList.add("is-drawn");
+            /* Autoplay is a desktop, full-motion affordance only. Elsewhere the
+               poster waits behind a real control. */
+            if (video && !reduced.matches && !small.matches) {
+              video.play().catch(() => {});
+            }
+          } else if (video && !video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(frame);
+
+    if (!video) return;
+
+    const ppBtn = wrap.querySelector<HTMLButtonElement>("[data-playpause]");
+    const ppLabel = wrap.querySelector<HTMLElement>("[data-pp-label]");
+
+    /* Labels ride on the button as data attributes so the localised strings stay
+       in the i18n module rather than being duplicated in shipped JS. */
+    const syncButton = () => {
+      const playing = !video.paused;
+      ppBtn?.setAttribute("aria-pressed", String(playing));
+      ppBtn?.classList.toggle("is-playing", playing);
+      if (ppLabel && ppBtn) {
+        ppLabel.textContent = playing
+          ? (ppBtn.dataset.labelPause ?? "")
+          : (ppBtn.dataset.labelPlay ?? "");
+      }
+    };
+
+    ppBtn?.addEventListener("click", () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    video.addEventListener("play", syncButton);
+    video.addEventListener("pause", syncButton);
+    syncButton();
+
+    chapters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        video.currentTime = Number(btn.dataset.at);
+        if (video.paused) video.play().catch(() => {});
+      });
+    });
+
+    let active = -1;
+    video.addEventListener("timeupdate", () => {
+      let next = 0;
+      for (let i = 0; i < chapters.length; i++) {
+        if (video.currentTime >= Number(chapters[i].dataset.at)) next = i;
+      }
+      if (next === active) return;
+      active = next;
+      chapters.forEach((b, i) => {
+        b.classList.toggle("is-active", i === next);
+        if (i === next) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+    });
+  });
+</script>
+
+<style>
+  .case {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  /* ---------------- media side ---------------- */
+
+  .case-media {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Frame and rail share one centred column so the rail's left edge lines up
+     with the frame's. The column is capped rather than shrink-to-fit: the frame
+     has to stay close to the device or it reads as an empty box. */
+  .media-stack {
+    width: 100%;
+    max-width: 20rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Room for the device to overhang top and bottom. */
+    padding-block: clamp(2rem, 5vw, 3rem);
+    padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+  }
+
+  /* Four rules that draw themselves from their midpoints. The only place on the
+     site that uses --hairline-strong. */
+  .edge {
+    position: absolute;
+    background: var(--hairline-strong);
+    transition: transform 700ms var(--ease-reveal);
+  }
+
+  .edge-t,
+  .edge-b {
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: scaleX(0);
+  }
+
+  .edge-l,
+  .edge-r {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: scaleY(0);
+  }
+
+  .edge-t {
+    top: 0;
+  }
+  .edge-b {
+    bottom: 0;
+  }
+  .edge-l {
+    left: 0;
+  }
+  .edge-r {
+    right: 0;
+  }
+
+  .is-drawn .edge-t,
+  .is-drawn .edge-b {
+    transform: scaleX(1);
+  }
+
+  .is-drawn .edge-l,
+  .is-drawn .edge-r {
+    transform: scaleY(1);
+  }
+
+  .device {
+    position: relative;
+    z-index: 1;
+    width: 13.5rem;
+    max-width: 100%;
+    /* Overhangs the frame, and its own background occludes the rules it crosses. */
+    margin-block: calc(-1 * clamp(2.5rem, 6vw, 3.75rem));
+    padding: 0.5rem;
+    background: var(--color-oxblood);
+    border: 1px solid var(--hairline);
+  }
+
+  .screen {
+    position: relative;
+    overflow: hidden;
+    /* Cold, dark work inside a warm frame. Never tinted or blended. */
+    background: var(--color-oxblood-deep);
+    aspect-ratio: 390 / 844;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 620ms var(--ease-reveal) 260ms;
+  }
+
+  .is-drawn .screen {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.25rem;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.02) 0 10px,
+        transparent 10px 20px
+      ),
+      var(--color-oxblood-deep);
+  }
+
+  .placeholder-note {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-bone-muted);
+    opacity: 0.6;
+  }
+
+  .playpause {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    background: var(--color-bone);
+    border: 0;
+    cursor: pointer;
+    transition: transform var(--dur-hover) var(--ease-hover);
+  }
+
+  .playpause:hover {
+    transform: translateY(-2px);
+  }
+
+  .pp-icon {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0.4rem 0 0.4rem 0.65rem;
+    border-color: transparent transparent transparent var(--color-oxblood);
+    margin-left: 2px;
+  }
+
+  .playpause.is-playing .pp-icon {
+    width: 0.6rem;
+    height: 0.75rem;
+    border: 0;
+    margin-left: 0;
+    background: linear-gradient(
+      to right,
+      var(--color-oxblood) 0 34%,
+      transparent 34% 66%,
+      var(--color-oxblood) 66% 100%
+    );
+  }
+
+  /* ---------------- timecode rail ---------------- */
+
+  /* A column at every width: three chapters never fit one row at 390 and the
+     ragged wrap read as an accident. */
+  .rail {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    align-self: stretch;
+  }
+
+  .chapter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    background: none;
+    border: 0;
+    color: var(--color-bone-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    text-align: left;
+    transition: color var(--dur-hover) var(--ease-hover);
+  }
+
+  .chapter[disabled] {
+    cursor: default;
+  }
+
+  .chapter:not([disabled]):hover {
+    color: var(--color-bone);
+  }
+
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid var(--color-bone-muted);
+    flex: none;
+    transition: background-color var(--dur-hover) var(--ease-hover),
+      border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .chapter.is-active {
+    color: var(--color-bone);
+  }
+
+  .chapter.is-active .dot {
+    background: var(--color-bone);
+    border-color: var(--color-bone);
+  }
+
+  .time {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------------- text side ---------------- */
+
+  .case-divider {
+    margin-block: 1.25rem 2rem;
+  }
+
+  .case-block + .case-block {
+    margin-top: 1.75rem;
+  }
+
+  .case-block-title {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 10, "wght" 500;
+    font-size: 1.0625rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.4rem;
+  }
+
+  .case-block-body {
+    color: var(--color-bone-muted);
+    max-width: 52ch;
+  }
+
+  .live {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 2.25rem;
+    padding-bottom: 0.5rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    transition: border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .live:hover {
+    border-color: var(--color-bone);
+  }
+
+  .live-host {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 12, "wght" 500;
+    font-size: 1.25rem;
+  }
+
+  .live-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-bone-muted);
+  }
+
+  @media (min-width: 62rem) {
+    .case {
+      /* The media column is capped so the frame stays tight around the device;
+         the narrative gets the remaining width. */
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .media-stack {
+      max-width: 26rem;
+    }
+
+    .device {
+      width: 16rem;
+    }
+  }
+</style>

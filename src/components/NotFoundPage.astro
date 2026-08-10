@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { t, ROUTES, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<Base
+  locale={locale}
+  pageKey="404"
+  title={c.meta.notFoundTitle}
+  description={c.notFound.body}
+  noindex
+>
+  <section class="nf">
+    <div class="shell">
+      <p class="label">404</p>
+      <h1 class="display-l nf-h1">{c.notFound.heading}</h1>
+      <p class="nf-body">{c.notFound.body}</p>
+      <a class="btn btn-primary nf-cta" href={ROUTES[locale].home}>
+        {c.notFound.action}
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 12vw, 8rem);
+  }
+
+  .nf-h1 {
+    margin-block: 1rem 1.5rem;
+  }
+
+  .nf-body {
+    color: var(--color-bone-muted);
+    max-width: 44ch;
+  }
+
+  .nf-cta {
+    margin-top: 2.5rem;
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+/**
+ * Root language decision page. Has no content of its own by design.
+ *
+ * This is deliberately NOT an edge redirect, even though Netlify supports
+ * `Language=` conditions in _redirects. An edge redirect fires before any
+ * JavaScript runs, so it cannot read localStorage — a visitor's stored manual
+ * choice would be silently overridden on every visit to `/`. Netlify's redirect
+ * conditions cannot read a cookie either. Deciding in a blocking inline script
+ * is the only way to honour all three rules:
+ *
+ *   1. a switcher is always available (in the header, on every page)
+ *   2. a stored manual choice beats detection, forever
+ *   3. an explicit /de or /en URL is never redirected — only `/` is, and /de/
+ *      and /en/ carry none of this logic
+ *
+ * The script runs before paint, so there is no flash of the wrong language.
+ */
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REAL MEDIA DESIGN — Web Development</title>
+    <meta name="theme-color" content="#40160D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {/* German is canonical: the market is German-speaking Switzerland. */}
+    <link rel="alternate" hreflang="de" href="https://realmediadesign.com/de/" />
+    <link rel="alternate" hreflang="en" href="https://realmediadesign.com/en/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://realmediadesign.com/de/"
+    />
+    <link rel="canonical" href="https://realmediadesign.com/de/" />
+
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("rmdLang");
+        } catch (e) {}
+        var lang =
+          stored === "de" || stored === "en"
+            ? stored
+            : (navigator.language || "de").toLowerCase().indexOf("de") === 0
+              ? "de"
+              : "en";
+        location.replace("/" + lang + "/");
+      })();
+    </script>
+  </head>
+  <body style="background:#40160D;color:#FFF;font-family:system-ui,sans-serif">
+    <noscript>
+      <p style="padding:2rem">
+        <a href="/de/" style="color:#fff">Weiter auf Deutsch</a> ·
+        <a href="/en/" style="color:#fff">Continue in English</a>
+      </p>
+    </noscript>
+  </body>
+</html>

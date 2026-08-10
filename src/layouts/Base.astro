@@ -1,0 +1,107 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { t, ROUTES, type Locale } from "../i18n/content";
+
+export type PageKey = "home" | "book" | "404" | "success";
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  title: string;
+  description: string;
+  /** 404s must not be indexed; everything else should be. */
+  noindex?: boolean;
+}
+
+const { locale, pageKey, title, description, noindex = false } = Astro.props;
+const c = t(locale);
+
+const site = Astro.site ?? new URL("https://realmediadesign.com");
+const abs = (p: string) => new URL(p, site).href;
+
+/** hreflang needs the counterpart of *this* page, not the homepage. */
+const pathFor = (l: Locale) =>
+  pageKey === "book" ? ROUTES[l].book : ROUTES[l].home;
+
+const canonical = abs(pathFor(locale));
+---
+
+<!doctype html>
+<html lang={c.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="de" href={abs(ROUTES.de[pageKey === "book" ? "book" : "home"])} />
+          <link rel="alternate" hreflang="en" href={abs(ROUTES.en[pageKey === "book" ? "book" : "home"])} />
+          {/* German is canonical — it is the market. */}
+          <link rel="alternate" hreflang="x-default" href={abs(ROUTES.de[pageKey === "book" ? "book" : "home"])} />
+        </>
+      )
+    }
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    {/* Browser chrome matches the new palette. */}
+    <meta name="theme-color" content="#40160D" />
+
+    {/* Installable web-app behaviour carried over from the existing site. */}
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Real Media Design" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Real Media Design" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs("/og.png")} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === "de" ? "de_CH" : "en_GB"} />
+    <meta
+      property="og:locale:alternate"
+      content={locale === "de" ? "en_GB" : "de_CH"}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Both faces are above the fold, so both are preloaded. */}
+    <link
+      rel="preload"
+      href="/fonts/bodoni-moda-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">{c.nav.skipToContent}</a>
+    <Header locale={locale} pageKey={pageKey} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingForm from "./BookingForm.astro";
+import { t, ROUTES, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<Base
+  locale={locale}
+  pageKey="book"
+  title={c.meta.bookTitle}
+  description={c.meta.bookDescription}
+>
+  <section class="book">
+    <div class="shell">
+      <p class="label">{c.book.label}</p>
+      <h1 class="display-l book-h1">{c.book.heading}</h1>
+      {/* The button said "Book now", so the page states what booking means: what
+          happens next, and how fast. */}
+      <p class="promise">{c.book.promise}</p>
+      <hr class="rule book-rule" />
+
+      <BookingForm locale={locale} />
+
+      <p class="back">
+        <a href={ROUTES[locale].home}>← {c.book.back}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .book {
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 10vw, 7rem);
+  }
+
+  .book-h1 {
+    margin-block: 1rem 1.5rem;
+  }
+
+  .promise {
+    color: var(--color-bone-muted);
+    max-width: 46ch;
+  }
+
+  .book-rule {
+    margin-block: clamp(2rem, 5vw, 3rem);
+  }
+
+  .back {
+    margin-top: 3rem;
+    font-size: 0.9375rem;
+  }
+
+  .back a {
+    color: var(--color-bone-muted);
+    text-decoration: none;
+    transition: color var(--dur-hover) var(--ease-hover);
+  }
+
+  .back a:hover {
+    color: var(--color-bone);
+  }
+</style>

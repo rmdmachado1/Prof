@@ -1,0 +1,42 @@
+{
+  "name": "real-media-design",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "check": "astro check",
+    "verify": "node scripts/verify.mjs",
+    "lang": "node scripts/lang-rules.mjs",
+    "lighthouse": "node scripts/lh.mjs",
+    "shots": "node scripts/shots.mjs",
+    "assets": "node scripts/render-assets.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rmdmachado1/Prof.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rmdmachado1/Prof/issues"
+  },
+  "homepage": "https://github.com/rmdmachado1/Prof#readme",
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "axe-core": "^4.13.0",
+    "fontkit": "^2.0.4",
+    "lighthouse": "^13.4.1",
+    "playwright": "^1.62.1"
+  },
+  "type": "module",
+  "private": true
+}

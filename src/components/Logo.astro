@@ -1,0 +1,83 @@
+---
+/**
+ * PLACEHOLDER MARK — swap for the real logo asset when it lands.
+ *
+ * Built from the logo's own structural idea rather than approximating its
+ * letterforms: a hairline square that the letters break out of. That device is
+ * reused around the signature video, so the mark and the page share a language.
+ *
+ * Note for the real asset: the current logo reads "WEB DEVELOPEMENT". The correct
+ * spelling is DEVELOPMENT.
+ */
+interface Props {
+  /** `sm` for the header, `lg` for the footer. */
+  size?: "sm" | "lg";
+}
+const { size = "sm" } = Astro.props;
+---
+
+<span class:list={["mark", `mark-${size}`]} aria-hidden="true">
+  <span class="mark-box"></span>
+  <span class="mark-letters">RMD</span>
+</span>
+
+<style>
+  .mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .mark-box {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--hairline);
+    transition: border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .mark-letters {
+    position: relative;
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 8, "wght" 500;
+    color: var(--color-bone);
+    line-height: 1;
+    /* The letters overrun the box and occlude its edges — the break, not a
+       decoration sitting inside a border. */
+    background: var(--color-oxblood);
+  }
+
+  .mark-sm {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .mark-sm .mark-letters {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    padding-inline: 0.32rem;
+    /* Letter-spacing adds a trailing gap after the D; cancelling it is what
+       actually centres the word inside the square. */
+    margin-inline-end: -0.16em;
+  }
+
+  .mark-lg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .mark-lg .mark-letters {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    padding-inline: 0.4rem;
+    margin-inline-end: -0.18em;
+    background: var(--color-oxblood-deep);
+  }
+
+  :global(a:hover) .mark-box,
+  :global(a:focus-visible) .mark-box {
+    border-color: var(--color-bone);
+  }
+</style>

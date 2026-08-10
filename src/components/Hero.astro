@@ -1,0 +1,159 @@
+---
+import { t, ROUTES, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<section class="hero" data-hero>
+  <div class="shell">
+    <div class="hero-inner">
+      {/* The logo's square, at page scale. */}
+      <div class="hero-frame" aria-hidden="true"></div>
+
+      <p class="label reveal" style="--reveal-delay:0ms">{c.hero.label}</p>
+
+      <h1 class="display-xl hero-h1">
+        {
+          c.hero.headline.map((line, i) => (
+            <span
+              class:list={[
+                "hero-line",
+                "reveal",
+                i === c.hero.headline.length - 1 && "hero-line-break",
+              ]}
+              style={`--reveal-delay:${80 + i * 70}ms`}
+            >
+              {line}
+            </span>
+          ))
+        }
+      </h1>
+
+      <p class="lead reveal" style="--reveal-delay:340ms">{c.hero.lead}</p>
+
+      <div class="hero-cta reveal" style="--reveal-delay:420ms">
+        <a class="btn btn-primary" href={ROUTES[locale].book}>{c.cta.primary}</a>
+        <a class="btn btn-secondary" href={`#${c.work.headingId}`}>
+          {c.cta.secondary}
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <p class="hero-trust reveal" style="--reveal-delay:500ms">
+        {c.hero.trust}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* The one orchestrated page-load moment. Held until the display face is ready
+     so the headline reveals at its final metrics rather than reflowing mid-way. */
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  if (hero) {
+    const start = () => {
+      hero.classList.add("reveal-ready");
+      requestAnimationFrame(() => hero.classList.add("reveal-in"));
+    };
+    const ready =
+      "fonts" in document
+        ? Promise.race([
+            document.fonts.ready,
+            new Promise((r) => setTimeout(r, 400)),
+          ])
+        : Promise.resolve();
+    ready.then(() => requestAnimationFrame(start));
+  }
+</script>
+
+<style>
+  .hero {
+    --hero-pad-x: clamp(1.25rem, 4vw, 3rem);
+    --hero-pad-y: clamp(2rem, 5vw, 3.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 8vw, 6rem);
+  }
+
+  .hero-inner {
+    position: relative;
+    padding: var(--hero-pad-y) var(--hero-pad-x);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--hairline);
+    pointer-events: none;
+  }
+
+  .hero-h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .hero-line {
+    display: inline-block;
+  }
+
+  /* The last line outdents past the frame and paints over it, so the word reads
+     as breaking the box rather than sitting inside a border. */
+  .hero-line-break {
+    position: relative;
+    z-index: 1;
+    margin-left: calc(-1 * var(--hero-pad-x) - 0.5rem);
+    padding-left: 0.4rem;
+    padding-right: 0.2em;
+    background: var(--color-oxblood);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .hero-cta .btn {
+    flex: 1 1 auto;
+  }
+
+  .hero-trust {
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+    color: var(--color-bone-muted);
+    font-size: 0.9375rem;
+    max-width: 34ch;
+    width: 100%;
+  }
+
+  @media (min-width: 30rem) {
+    .hero-cta .btn {
+      flex: 0 0 auto;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero-inner {
+      min-height: min(74vh, 40rem);
+      justify-content: center;
+    }
+
+    .lead {
+      font-size: 1.1875rem;
+    }
+
+    .hero-trust {
+      max-width: 44ch;
+    }
+  }
+</style>

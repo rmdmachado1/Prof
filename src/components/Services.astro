@@ -1,0 +1,125 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { t, ROUTES, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<section class="section" aria-labelledby={c.services.headingId}>
+  <div class="shell">
+    <SectionHead index={c.services.index} label={c.services.label} />
+    <h2 class="display-l sec-h" id={c.services.headingId}>
+      {c.services.heading}
+    </h2>
+
+    {/* An editorial index, not a row of icon cards. Full-bleed rows and hairline
+        rules do the work that a card's border and shadow would otherwise do. */}
+    <ul class="index">
+      {
+        c.services.items.map((item) => (
+          <li class="row">
+            <a class="row-link" href={ROUTES[locale].book}>
+              <span class="row-title">{item.title}</span>
+              <span class="row-body">{item.body}</span>
+              <span class="row-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sec-h {
+    margin-block: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .row {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .row-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    /* Bleeds past the shell padding so the hover fill reads as a full-width
+       band rather than a card sitting in a column. */
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 1.5rem var(--gutter);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .row-title {
+    grid-column: 1;
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 14, "wght" 500;
+    font-size: clamp(1.375rem, 3.5vw, 1.75rem);
+    letter-spacing: -0.005em;
+    transition: transform var(--dur-hover) var(--ease-hover);
+  }
+
+  .row-body {
+    grid-column: 1;
+    color: var(--color-bone-muted);
+    font-size: 1rem;
+    max-width: 46ch;
+  }
+
+  .row-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--color-bone-muted);
+    font-size: 1.125rem;
+    transition: transform var(--dur-hover) var(--ease-hover),
+      color var(--dur-hover) var(--ease-hover);
+  }
+
+  .row-link:hover {
+    background: var(--color-oxblood-raised);
+  }
+
+  .row-link:hover .row-title {
+    transform: translateX(0.5rem);
+  }
+
+  .row-link:hover .row-arrow {
+    color: var(--color-bone);
+    transform: translate(0.25rem, -0.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .row-link {
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2rem;
+      padding-block: 1.875rem;
+    }
+
+    .row-body {
+      grid-column: 2;
+    }
+
+    .row-arrow {
+      grid-column: 3;
+      grid-row: auto;
+    }
+  }
+</style>

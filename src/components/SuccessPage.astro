@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { t, ROUTES, EMAIL, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+
+/* Where a submission lands when JavaScript is off: Netlify redirects the POST to
+ * the form's action. With JS the same copy is shown inline without navigating,
+ * so the confirmation reads identically either way — and never a bare "Thanks."
+ */
+---
+
+<Base
+  locale={locale}
+  pageKey="success"
+  title={`${c.book.success.heading} — REAL MEDIA DESIGN`}
+  description={c.book.success.body}
+  noindex
+>
+  <section class="ok">
+    <div class="shell">
+      <p class="label">{c.book.label}</p>
+      <h1 class="display-l ok-h1">{c.book.success.heading}</h1>
+      <p class="ok-body">{c.book.success.body}</p>
+      <p class="ok-mail">
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
+      <a class="btn btn-secondary ok-cta" href={ROUTES[locale].home}>
+        ← {c.book.back}
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ok {
+    padding-block: clamp(3rem, 9vw, 6rem);
+  }
+
+  .ok-h1 {
+    margin-block: 1rem 1.5rem;
+    max-width: 20ch;
+  }
+
+  .ok-body {
+    color: var(--color-bone-muted);
+    max-width: 52ch;
+    border-left: 3px solid var(--color-bone);
+    padding-left: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .ok-mail {
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .ok-cta {
+    margin-top: 2.5rem;
+  }
+</style>

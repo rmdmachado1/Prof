@@ -1,0 +1,124 @@
+---
+import Logo from "./Logo.astro";
+import LangSwitcher from "./LangSwitcher.astro";
+import { t, ROUTES, type Locale } from "../i18n/content";
+import type { PageKey } from "../layouts/Base.astro";
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+const { locale, pageKey } = Astro.props;
+const c = t(locale);
+const home = ROUTES[locale].home;
+
+/* In-page nav only makes sense on the page that has those sections. */
+const links = [
+  { href: `${home}#${c.work.headingId}`, label: c.nav.work },
+  { href: `${home}#${c.services.headingId}`, label: c.nav.services },
+  { href: `${home}#${c.process.headingId}`, label: c.nav.process },
+  { href: `${home}#${c.why.headingId}`, label: c.nav.why },
+];
+---
+
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href={home} aria-label={c.nav.home}>
+      <Logo size="sm" />
+    </a>
+
+    {/* Single-scroll page: rather than hide four links behind a hamburger on
+        mobile, they simply are not there. The footer carries the full nav and
+        the hero's secondary CTA covers the one jump that matters. */}
+    <nav class="nav" aria-label={c.nav.menu}>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="actions">
+      <LangSwitcher locale={locale} pageKey={pageKey} />
+      <a class="btn btn-primary btn-compact" href={ROUTES[locale].book}>
+        {c.cta.primary}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* Solid, not blurred. Glassmorphism is on the reject list and a solid bar
+       reads as more deliberate against a colour this saturated. */
+    background: var(--color-oxblood);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    text-decoration: none;
+    flex: none;
+  }
+
+  .nav {
+    display: none;
+    margin-inline-start: auto;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    font-size: 0.9375rem;
+  }
+
+  .nav a {
+    position: relative;
+    text-decoration: none;
+    color: var(--color-bone-muted);
+    padding-block: 0.35rem;
+    transition: color var(--dur-hover) var(--ease-hover);
+  }
+
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-bone);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-hover) var(--ease-hover);
+  }
+
+  .nav a:hover {
+    color: var(--color-bone);
+  }
+
+  .nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  @media (min-width: 60rem) {
+    .nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .actions {
+      margin-inline-start: 0;
+      gap: 1rem;
+    }
+  }
+</style>

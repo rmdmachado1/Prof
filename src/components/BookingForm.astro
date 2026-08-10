@@ -1,0 +1,525 @@
+---
+import { t, EMAIL, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+const f = c.book.fields;
+const successUrl = locale === "de" ? "/de/danke/" : "/en/thank-you/";
+
+/* Field `name` attributes stay English in both languages so every submission
+   lands in one Netlify inbox with consistent column headings. */
+---
+
+<div class="form-wrap">
+  <form
+    class="form"
+    name="booking"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    action={successUrl}
+    novalidate
+    data-form
+  >
+    <input type="hidden" name="form-name" value="booking" />
+    <input type="hidden" name="lang" value={locale} />
+    <p class="visually-hidden" aria-hidden="true">
+      <label>
+        Do not fill this in
+        <input name="bot-field" tabindex="-1" autocomplete="off" />
+      </label>
+    </p>
+
+    <p class="summary" role="alert" data-summary hidden>{c.book.errorSummary}</p>
+
+    <div class="field">
+      <label class="flabel" for="bf-name">{f.name.label}</label>
+      <input
+        id="bf-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        data-validate="required"
+        data-error={f.name.error}
+        aria-describedby="bf-name-err"
+      />
+      <p class="err" id="bf-name-err" data-err hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="bf-business">{f.business.label}</label>
+      <input
+        id="bf-business"
+        name="business"
+        type="text"
+        autocomplete="organization"
+        required
+        data-validate="required"
+        data-error={f.business.error}
+        aria-describedby="bf-business-err"
+      />
+      <p class="err" id="bf-business-err" data-err hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="bf-email">{f.email.label}</label>
+      <input
+        id="bf-email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        required
+        data-validate="email"
+        data-error={f.email.errorEmpty}
+        data-error-invalid={f.email.errorInvalid}
+        aria-describedby="bf-email-err"
+      />
+      <p class="err" id="bf-email-err" data-err hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="bf-website">
+        {f.website.label}
+        <span class="opt">{c.book.optional}</span>
+      </label>
+      <input
+        id="bf-website"
+        name="website"
+        type="url"
+        inputmode="url"
+        autocomplete="url"
+        placeholder="https://"
+        aria-describedby="bf-website-hint"
+      />
+      <p class="hint" id="bf-website-hint">{f.website.hint}</p>
+    </div>
+
+    <fieldset class="field fieldset">
+      <legend class="flabel">{f.need.label}</legend>
+      <div class="choices" data-group="need" data-error={f.need.error}>
+        {
+          f.need.options.map((opt, i) => (
+            <label class="choice">
+              <input type="radio" name="need" value={opt} required={i === 0} />
+              <span class="choice-box" aria-hidden="true" />
+              <span class="choice-text">{opt}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="err" data-err hidden></p>
+    </fieldset>
+
+    <div class="field">
+      <label class="flabel" for="bf-notes">
+        {f.notes.label}
+        <span class="opt">{c.book.optional}</span>
+      </label>
+      <textarea
+        id="bf-notes"
+        name="notes"
+        rows="4"
+        aria-describedby="bf-notes-hint"></textarea>
+      <p class="hint" id="bf-notes-hint">{f.notes.hint}</p>
+    </div>
+
+    <fieldset class="field fieldset">
+      <legend class="flabel">{f.budget.label}</legend>
+      <div class="choices" data-group="budget" data-error={f.budget.error}>
+        {
+          f.budget.options.map((opt, i) => (
+            <label class="choice">
+              <input type="radio" name="budget" value={opt} required={i === 0} />
+              <span class="choice-box" aria-hidden="true" />
+              <span class="choice-text">{opt}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="err" data-err hidden></p>
+    </fieldset>
+
+    <div class="submit-row">
+      <button
+        class="btn btn-primary"
+        type="submit"
+        data-submit
+        data-busy={c.book.submitting}
+        data-error-text={`${c.book.submitError} ${EMAIL}`}
+      >
+        <span data-submit-label>{c.book.submit}</span>
+      </button>
+      <p class="fallback">
+        {c.book.fallback.lead}{" "}
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
+    </div>
+  </form>
+
+  <div class="success" data-success hidden>
+    <h2 class="display-m" tabindex="-1" data-success-heading>
+      {c.book.success.heading}
+    </h2>
+    <p class="success-body">{c.book.success.body}</p>
+    <p class="success-mail">
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-form]");
+  if (form) {
+    const summary = form.querySelector<HTMLElement>("[data-summary]")!;
+    const submitBtn = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const submitLabel =
+      form.querySelector<HTMLElement>("[data-submit-label]")!;
+    const successPanel =
+      document.querySelector<HTMLElement>("[data-success]")!;
+    const idleLabel = submitLabel.textContent ?? "";
+    const busyLabel = submitBtn.dataset.busy ?? "";
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const errorFor = (el: Element): HTMLElement | null =>
+      el.closest(".field")?.querySelector<HTMLElement>("[data-err]") ?? null;
+
+    function setError(control: HTMLElement, msg: string | null) {
+      const box = errorFor(control);
+      if (!box) return;
+      if (msg) {
+        box.textContent = msg;
+        box.hidden = false;
+        control.setAttribute("aria-invalid", "true");
+      } else {
+        box.textContent = "";
+        box.hidden = true;
+        control.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validateInput(el: HTMLInputElement): boolean {
+      const kind = el.dataset.validate;
+      if (!kind) return true;
+      const v = el.value.trim();
+      if (!v) {
+        setError(el, el.dataset.error ?? "");
+        return false;
+      }
+      if (kind === "email" && !EMAIL_RE.test(v)) {
+        setError(el, el.dataset.errorInvalid ?? el.dataset.error ?? "");
+        return false;
+      }
+      setError(el, null);
+      return true;
+    }
+
+    function validateGroup(group: HTMLElement): boolean {
+      const chosen = group.querySelector<HTMLInputElement>("input:checked");
+      const box = group.parentElement?.querySelector<HTMLElement>("[data-err]");
+      if (!box) return !!chosen;
+      if (!chosen) {
+        box.textContent = group.dataset.error ?? "";
+        box.hidden = false;
+        group.setAttribute("aria-invalid", "true");
+        return false;
+      }
+      box.textContent = "";
+      box.hidden = true;
+      group.removeAttribute("aria-invalid");
+      return true;
+    }
+
+    /* Validate on blur, not on every keystroke — nobody wants to be told their
+       email is wrong while they are still typing it. Once a field has been
+       marked invalid, re-check on input so the error clears as soon as it is
+       fixed. */
+    const inputs = Array.from(
+      form.querySelectorAll<HTMLInputElement>("[data-validate]"),
+    );
+    inputs.forEach((el) => {
+      el.addEventListener("blur", () => validateInput(el));
+      el.addEventListener("input", () => {
+        if (el.getAttribute("aria-invalid") === "true") validateInput(el);
+      });
+    });
+
+    const groups = Array.from(
+      form.querySelectorAll<HTMLElement>("[data-group]"),
+    );
+    groups.forEach((g) => {
+      g.addEventListener("change", () => validateGroup(g));
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const results = [
+        ...inputs.map(validateInput),
+        ...groups.map(validateGroup),
+      ];
+      if (results.includes(false)) {
+        summary.hidden = false;
+        const firstBad = form.querySelector<HTMLElement>(
+          '[aria-invalid="true"]',
+        );
+        if (firstBad) {
+          (
+            firstBad.querySelector<HTMLInputElement>("input") ?? firstBad
+          ).focus();
+          firstBad.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        return;
+      }
+      summary.hidden = true;
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = busyLabel || idleLabel;
+
+      try {
+        const body = new URLSearchParams(
+          new FormData(form) as unknown as Record<string, string>,
+        ).toString();
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        if (!res.ok) throw new Error(String(res.status));
+
+        form.hidden = true;
+        successPanel.hidden = false;
+        successPanel
+          .querySelector<HTMLElement>("[data-success-heading]")
+          ?.focus();
+      } catch {
+        summary.textContent = submitBtn.dataset.errorText ?? "";
+        summary.hidden = false;
+        submitBtn.disabled = false;
+        submitLabel.textContent = idleLabel;
+      }
+    });
+  }
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 34rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .flabel {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-bone-muted);
+    padding: 0;
+  }
+
+  .opt {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-oxblood-deep);
+    border: 1px solid var(--hairline);
+    color: var(--color-bone);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  textarea {
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  input:hover,
+  textarea:hover {
+    border-color: var(--hairline-strong);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--color-bone);
+    outline-offset: 1px;
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--color-bone);
+    border-left-width: 3px;
+  }
+
+  .hint,
+  .err {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  .hint {
+    color: var(--color-bone-muted);
+  }
+
+  /* No red: it does not read against oxblood. Errors are marked by weight and a
+     bone-coloured rule, which is louder here than a hue would be. */
+  .err {
+    color: var(--color-bone);
+    font-weight: 500;
+    border-left: 3px solid var(--color-bone);
+    padding-left: 0.625rem;
+  }
+
+  .summary {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    background: var(--color-oxblood-raised);
+    border-left: 3px solid var(--color-bone);
+    font-size: 0.9375rem;
+  }
+
+  .choices {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.25rem 0.75rem 0.25rem 0;
+    cursor: pointer;
+  }
+
+  .choice input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .choice-box {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1px solid var(--color-bone-muted);
+    display: grid;
+    place-items: center;
+    transition: border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .choice-box::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-bone);
+    transform: scale(0);
+    transition: transform var(--dur-hover) var(--ease-hover);
+  }
+
+  .choice:hover .choice-box {
+    border-color: var(--color-bone);
+  }
+
+  .choice input:checked + .choice-box {
+    border-color: var(--color-bone);
+  }
+
+  .choice input:checked + .choice-box::after {
+    transform: scale(1);
+  }
+
+  .choice input:focus-visible + .choice-box {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 3px;
+  }
+
+  .choice-text {
+    font-size: 1rem;
+  }
+
+  .submit-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .submit-row .btn {
+    width: 100%;
+  }
+
+  .fallback {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-bone-muted);
+  }
+
+  .fallback a {
+    color: var(--color-bone);
+  }
+
+  .success {
+    max-width: 34rem;
+    border-left: 3px solid var(--color-bone);
+    padding-left: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .success-body {
+    margin-top: 1rem;
+    color: var(--color-bone-muted);
+  }
+
+  .success-mail {
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  [data-success-heading]:focus {
+    outline: none;
+  }
+
+  @media (min-width: 30rem) {
+    .submit-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .submit-row .btn {
+      width: auto;
+      min-width: 12rem;
+    }
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import Logo from "./Logo.astro";
+import { t, ROUTES, EMAIL, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+const home = ROUTES[locale].home;
+const year = new Date().getFullYear();
+
+const links = [
+  { href: `${home}#${c.work.headingId}`, label: c.nav.work },
+  { href: `${home}#${c.services.headingId}`, label: c.nav.services },
+  { href: `${home}#${c.process.headingId}`, label: c.nav.process },
+  { href: `${home}#${c.why.headingId}`, label: c.nav.why },
+  { href: ROUTES[locale].book, label: c.book.label },
+];
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="top">
+      <a class="brand" href={home} aria-label={c.nav.home}>
+        <Logo size="lg" />
+        <span class="brand-text">
+          <span class="brand-name">Real Media Design</span>
+          <span class="brand-tag">{c.footer.tagline}</span>
+        </span>
+      </a>
+
+      <nav class="fnav" aria-label={c.footer.navLabel}>
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+
+    <hr class="rule" />
+
+    <div class="bottom">
+      <p class="legal">
+        © {year} Real Media Design · Schweiz. {c.footer.rights}
+      </p>
+      <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-oxblood-deep);
+    border-top: 1px solid var(--hairline);
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2.5rem;
+    color: var(--color-bone-muted);
+  }
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 10, "wght" 500;
+    font-size: 1.0625rem;
+    letter-spacing: 0.06em;
+    color: var(--color-bone);
+    line-height: 1;
+  }
+
+  .brand-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .fnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .fnav a {
+    text-decoration: none;
+    padding-block: 0.5rem;
+    transition: color var(--dur-hover) var(--ease-hover);
+  }
+
+  .fnav a:hover {
+    color: var(--color-bone);
+  }
+
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .legal {
+    margin: 0;
+  }
+
+  .email {
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    align-self: flex-start;
+    padding-bottom: 2px;
+    transition: color var(--dur-hover) var(--ease-hover),
+      border-color var(--dur-hover) var(--ease-hover);
+  }
+
+  .email:hover {
+    color: var(--color-bone);
+    border-color: var(--color-bone);
+  }
+
+  @media (min-width: 48rem) {
+    .top {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .fnav {
+      gap: 0.5rem 2rem;
+    }
+
+    .bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

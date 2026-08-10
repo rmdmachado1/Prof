@@ -1,0 +1,19 @@
+# --- language-neutral entry points -------------------------------------------
+# `/` is intentionally NOT redirected here: the decision has to read
+# localStorage, which the edge cannot do. See src/pages/index.astro.
+
+# --- legacy URLs from the previous Base44 site --------------------------------
+/home                     /de/           301
+/index.html               /de/           301
+/contact                  /de/buchen/    301
+/kontakt                  /de/buchen/    301
+/booking                  /de/buchen/    301
+/services                 /de/#leistungen 301
+/leistungen               /de/#leistungen 301
+/work                     /de/#arbeit    301
+/portfolio                /de/#arbeit    301
+/about                    /de/#warum     301
+
+# --- localised 404s -----------------------------------------------------------
+/de/*                     /de/404/       404
+/en/*                     /en/404/       404

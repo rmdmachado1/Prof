@@ -1,10 +1,11 @@
 # Real Media Design — Design Plan (v2)
 
-Status: **awaiting go-ahead.** No implementation code has been written.
+Status: **approved and built.** Stack decision: Netlify + Netlify Forms.
 
-This document is the spec the build follows exactly. It records the type pairing,
-the wireframes, the signature treatment, and — in §7 — the places where the first
-draft matched what a generic AI would produce and was changed.
+This document is the spec the build follows. It records the type pairing, the
+wireframes, the signature treatment, and — in §7 — the places where the first
+draft matched what a generic AI would produce and was changed. §9 records the
+deltas between this plan and the built site.
 
 ---
 
@@ -412,3 +413,55 @@ export) and they go into `_redirects`; otherwise the root is the only guaranteed
 LeoBlendz live domain is `leoblendz.ch`; the timelines in §4 (20 min call, 3–5 day draft,
 1–2 week build) are real; the screen recording is portrait, so the device frame is a
 phone — it becomes a browser frame if the recording is landscape.
+
+---
+
+## 9. Deltas between this plan and the built site
+
+Five changes, all made during the build and all deliberate.
+
+**1. Sections renumbered 01–04, not 02–05.** The plan numbered the work section
+`02` on the reasoning that the hero was `01`. On the page the hero carries no
+visible number, so a first section labelled `02` reads as a bug rather than a
+system. Work is `01 / Arbeit`, services `02`, process `03`, why `04`.
+
+**2. No hamburger menu at mobile.** The plan's wireframe showed a header with the
+mark, the switcher and the CTA; it did not say what happens to the four nav links
+below 960px. They are simply absent. On a single-scroll page a menu button that
+opens four in-page anchors is chrome pretending to be navigation — the hero's
+secondary CTA covers the one jump that matters and the footer carries the full
+list.
+
+**3. The timecode rail is a column at every width, not a row on mobile.** Three
+chapters do not fit one row at 390px and the ragged two-line wrap read as an
+accident rather than a layout.
+
+**4. Two confirmation pages added — `/de/danke/` and `/en/thank-you/`.** The plan
+specified an inline success state, which the `fetch` path still uses. But with
+JavaScript unavailable Netlify redirects the POST to the form's `action`, and the
+planned `?ok=1` target would have re-rendered an empty form — the worst possible
+answer to someone who just submitted. The real pages carry the same copy, so both
+paths end on the same statement of what happens next.
+
+**5. Error states use weight and a bone rule, not red.** Not specified either way
+in the plan. Red does not read against `#40160D` — it muddies into the background
+at exactly the moment the message needs to be loudest. A 3px bone rule and a
+weight shift are louder here than a hue.
+
+### Verified, not asserted
+
+| Check | Result |
+|---|---|
+| Lighthouse — `/de/` and `/de/buchen/`, mobile **and** desktop | performance **100**, accessibility **100**, best practices **100**, SEO **100** |
+| axe-core (wcag2a/aa, wcag21a/aa, best-practice), 5 pages × 2 widths | 0 violations |
+| Horizontal scroll at 320 / 360 / 390 / 414 / 768 / 1440 | none |
+| Hero fits 390 × 844 unscrolled | yes — last element bottom at 694px |
+| Heading order, one `<h1>` per page, alt text | passes |
+| Language routing — 12 rules | all pass (`npm run lang`) |
+| Form: blur validation, error specificity, invalid submit blocked, failure path | passes |
+| `prefers-reduced-motion` | hero renders at final state, video does not autoplay |
+
+Lighthouse ran against the local preview build with its default simulated
+throttling. Real-world numbers depend on hosting, and adding the video will move
+the performance figure — re-run `npm run lighthouse` against the deployed URL
+once the encoded files are in.

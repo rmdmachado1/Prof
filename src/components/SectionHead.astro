@@ -1,0 +1,57 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  heading?: string;
+  headingId?: string;
+  /** Right-aligned counterpart, e.g. the case name. */
+  aside?: string;
+}
+const { index, label, heading, headingId, aside } = Astro.props;
+---
+
+<div class="sec-head">
+  <p class="label sec-meta">
+    <span>{index}</span>
+    <span class="sec-slash" aria-hidden="true">/</span>
+    <span>{label}</span>
+  </p>
+  {aside && <p class="label sec-aside">{aside}</p>}
+</div>
+{
+  heading && (
+    <h2 class="display-l sec-heading" id={headingId}>
+      {heading}
+    </h2>
+  )
+}
+
+<style>
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .sec-meta {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .sec-slash {
+    color: var(--hairline-strong);
+  }
+
+  .sec-aside {
+    margin: 0;
+    text-align: right;
+  }
+
+  .sec-heading {
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+</style>

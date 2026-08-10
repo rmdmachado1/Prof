@@ -1,0 +1,88 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { t, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale);
+---
+
+<section class="section" aria-labelledby={c.why.headingId}>
+  <div class="shell">
+    <SectionHead index={c.why.index} label={c.why.label} />
+    <h2 class="display-l sec-h" id={c.why.headingId}>{c.why.heading}</h2>
+
+    {/* This section carries the weight testimonials normally would, so the cells
+        get real paragraphs. Drawn entirely in rules — no fills, no shadows. */}
+    <div class="grid">
+      {
+        c.why.items.map((item) => (
+          <div class="cell">
+            <h3 class="cell-title">{item.title}</h3>
+            <p class="cell-body">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sec-h {
+    margin-block: clamp(2rem, 5vw, 3rem) clamp(2rem, 5vw, 3rem);
+  }
+
+  .grid {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--hairline-faint);
+  }
+
+  .cell {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--hairline-faint);
+  }
+
+  .cell-title {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 12, "wght" 500;
+    font-size: 1.25rem;
+    letter-spacing: -0.005em;
+    margin-bottom: 0.75rem;
+    max-width: 24ch;
+  }
+
+  .cell-body {
+    color: var(--color-bone-muted);
+    font-size: 1rem;
+    max-width: 46ch;
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cell {
+      padding: 2.5rem;
+      border-right: 1px solid var(--hairline-faint);
+    }
+
+    .cell:nth-child(2n) {
+      border-right: 0;
+    }
+
+    /* Outer edge rules come from the grid itself, so the first column keeps its
+       left edge without doubling up. */
+    .cell:nth-child(2n + 1) {
+      padding-left: 0;
+    }
+
+    .cell:nth-child(2n) {
+      padding-right: 0;
+    }
+  }
+</style>

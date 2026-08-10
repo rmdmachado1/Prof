@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Real Media Design">
+  <!-- Placeholder mark, font-free so it stays legible at 16px. Built from the
+       logo's structural idea: a hairline square with a form breaking out of it.
+       Replace with the real logo asset when available. -->
+  <rect width="32" height="32" fill="#40160D"/>
+  <rect x="7.5" y="7.5" width="17" height="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="3" y="14" width="20" height="4" fill="#FFFFFF"/>
+</svg>
