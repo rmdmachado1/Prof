@@ -4,191 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PR Vision Shop Vorschau</title>
-<meta name="claude:search" content="Vorschau einer luxuriösen Online-Shop-Startseite für PR Vision, eine Marke für Blaulichtfilter-Brillen. Schwarzes Design mit blauen Akzenten, illustrierter Brille im Hero, Fakten zu Bildschirmzeit und blauem Licht, Kollektion mit Platzhaltern, FAQ und Newsletter. Ähnlich einem Shopify-Theme für eine Premium-Brillenmarke.">
+<meta name="claude:search" content="Vorschau einer luxuriösen Online-Shop-Startseite für PR Vision, eine Marke für Blaulichtfilter-Brillen. Editoriales Design wie bei einem Modehaus: Schwarz und tiefes Mitternachtsblau, elegante Bodoni-Schrift, feine Linien, gezeichnete Brille im Hero. Mit Fakten zu blauem Licht, Kollektion mit Platzhaltern, Handwerk, FAQ und Newsletter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07080b;--bg2:#0d0f15;--panel:#12151d;--line:#232836;--ink:#f2f4f8;--mute:#9aa3b5;--blue:#2f6bff;--glow:#5fa8ff;--ice:#bcd6ff}
+:root{color-scheme:dark;--bg:#050505;--navy:#0a1330;--navy2:#0d1a42;--ink:#f4f2ee;--mute:#a3a7b3;--dim:#6c7080;--line:#262a35;--blue:#3d63e8;--ice:#b9c9f5}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6vw,72px)}
-h2{font-size:clamp(32px,4.2vw,52px)}
-h3{font-size:26px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,6.5vw,86px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:28px}
+em{font-style:italic;color:var(--ice)}
 p{margin:0}
 a{color:inherit}
-img,svg{max-width:100%}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+svg{max-width:100%}
+.band{padding-block:clamp(64px,9vw,140px);padding-inline:max(6vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--mute);font-size:17px;max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid var(--blue);cursor:pointer;transition:.25s}
-.btn.solid{background:var(--blue);color:#fff;box-shadow:0 10px 40px -10px var(--blue)}
-.btn.solid:hover{background:#4a80ff}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--glow)}
-:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.lead{color:var(--mute);max-width:56ch}
+.small{font-size:14px;color:var(--dim)}
+.link{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-size:15px;letter-spacing:.08em;border-bottom:1px solid currentColor;padding-top:4px;transition:.3s;background:none;border-top:0;border-inline:0;color:var(--ink);font-family:inherit;cursor:pointer}
+.link:hover{color:var(--ice);gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;background:var(--ink);color:var(--bg);text-decoration:none;font:400 15px Jost,sans-serif;letter-spacing:.08em;border:1px solid var(--ink);cursor:pointer;transition:.3s}
+.btn:hover{background:transparent;color:var(--ink)}
+:focus-visible{outline:1px solid var(--ice);outline-offset:4px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
 
-/* top */
-.bar{background:var(--blue);color:#fff;text-align:center;font-size:13px;padding:8px 16px}
-header{position:sticky;top:0;z-index:10;background:rgb(7 8 11/.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
-.logo{font:600 26px "Cormorant Garamond",serif;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo b{color:var(--glow);font-weight:600}
-nav{display:flex;gap:28px;margin-inline:auto;font-size:15px}
-nav a{text-decoration:none;color:var(--mute)}
+/* header */
+.bar{text-align:center;font-size:13px;padding:9px 16px;color:var(--mute);border-bottom:1px solid var(--line);letter-spacing:.04em}
+header{position:sticky;top:0;z-index:10;background:rgb(5 5 5/.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:78px;padding-inline:max(6vw,16px)}
+nav{display:flex;gap:32px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);transition:.2s}
 nav a:hover{color:var(--ink)}
-.icons{display:flex;gap:6px}
-.icons button{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);cursor:pointer;position:relative}
-.icons button:hover{background:var(--panel)}
-.count{position:absolute;top:6px;right:4px;background:var(--blue);font-size:11px;border-radius:9px;min-width:18px;height:18px;line-height:18px}
-@media(max-width:820px){nav{display:none}.icons{margin-left:auto}}
+.logo{font:400 27px "Bodoni Moda",serif;letter-spacing:.32em;text-decoration:none;white-space:nowrap;padding-left:.32em}
+.right{display:flex;justify-content:flex-end;gap:28px;font-size:15px}
+.right button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;min-height:44px}
+.right button:hover{color:var(--ink)}
+@media(max-width:860px){nav{display:none}header .in{grid-template-columns:auto 1fr}.logo{font-size:22px}.right{gap:16px}}
 
 /* hero */
-.hero{background:radial-gradient(80% 90% at 75% 40%,#0f2a6b 0%,#07080b 62%);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;min-height:min(78vh,760px)}
-.hero h1 em{font-style:italic;color:var(--ice)}
-.hero .lead{margin:24px 0 36px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero svg{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgb(0 0 0/.6))}
-.soon{display:inline-block;margin-bottom:22px;padding:6px 14px;border:1px solid #2f6bff66;border-radius:999px;color:var(--ice);font-size:13px;background:#2f6bff1a}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero svg{order:-1}}
+.hero{background:radial-gradient(70% 60% at 50% 42%,#13235a 0%,var(--navy) 38%,var(--bg) 85%);text-align:center;padding-top:clamp(32px,5vw,64px)}
+.hero svg{display:block;width:min(100%,980px);margin:0 auto -10px;height:auto}
+.hero .kick{color:var(--ice);font-size:15px;letter-spacing:.06em;margin-bottom:18px}
+.hero .lead{margin:24px auto 40px}
+.hero .cta{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap}
 
-/* trust */
-.trust{border-block:1px solid var(--line);background:var(--bg2)}
-.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:26px max(5vw,16px);max-width:none}
-.trust div{display:flex;gap:14px;align-items:center;font-size:15px}
-.trust svg{flex:none;color:var(--glow)}
-.trust small{display:block;color:var(--mute);font-size:13px}
+/* promise strip */
+.promise{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 48px;padding:24px max(6vw,16px);border-block:1px solid var(--line);font-size:14px;color:var(--mute);letter-spacing:.04em}
+
+/* manifesto */
+.mani{text-align:center}
+.mani h2{max-width:20ch;margin:0 auto}
+.mani .lead{margin:28px auto 0}
 
 /* facts */
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
-.head .lead{max-width:46ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.fact{background:var(--bg);padding:34px 28px}
-.fact .n{font:500 clamp(48px,5vw,64px)/1 "Cormorant Garamond",serif;color:var(--glow)}
-.fact h3{font:700 17px Manrope,sans-serif;margin:16px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--line);margin-top:64px}
+.fact{padding:40px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
+.fact:last-child{border-right:0;margin-right:0}
+.fact .n{font:400 clamp(56px,6vw,84px)/1 "Bodoni Moda",serif}
+.fact .n i{color:var(--ice)}
+.fact h3{font:400 18px Jost,sans-serif;margin:18px 0 10px;color:var(--ink)}
 .fact p{color:var(--mute);font-size:15px}
-.fact cite{display:block;margin-top:14px;font-size:13px;color:#6f7889;font-style:normal}
+.fact cite{display:block;margin-top:16px;font-size:13px;color:var(--dim);font-style:normal}
+@media(max-width:560px){.fact{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:32px}}
 
-/* spectrum */
-.spec{background:var(--bg2)}
-.spec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:center}
-.spectrum{margin-top:8px}
-.rail{height:56px;border-radius:12px;background:linear-gradient(90deg,#5b2bd6 0%,#2f4dff 14%,#1e9bff 28%,#21d4c4 40%,#7ee05a 52%,#f2e14a 64%,#ff9b2f 78%,#ff3b3b 100%);position:relative}
-.filter{position:absolute;inset:0 auto 0 0;width:40%;border-radius:12px 0 0 12px;background:repeating-linear-gradient(135deg,rgb(7 8 11/.78) 0 8px,rgb(7 8 11/.6) 8px 16px);border-right:2px solid var(--ink)}
-.filter span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:700;white-space:nowrap}
-.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:10px}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:32px}
-.legend div{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.legend b{display:block;margin-bottom:4px}
-.legend p{color:var(--mute);font-size:14px}
-@media(max-width:820px){.spec .wrap{grid-template-columns:1fr}}
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:620px}
+.split .art{background:var(--navy);display:grid;place-items:center;padding:48px}
+.split .txt{padding:clamp(48px,7vw,110px) max(6vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.split.rev .art{order:2}
+@media(max-width:860px){.split{grid-template-columns:1fr;min-height:0}.split.rev .art{order:0}}
+.spec{margin-top:16px}
+.rail{height:2px;background:linear-gradient(90deg,#4b3bd8,#2f5cff 18%,#29a3e8 30%,#6fd0a0 45%,#e7d773 62%,#f09a4a 78%,#e0473c);position:relative}
+.rail::before{content:"";position:absolute;left:0;top:-14px;width:30%;height:30px;border:1px solid var(--ink);border-bottom:0}
+.ticks{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-top:12px}
+.spec p{color:var(--ice);font-size:14px;margin:8px 0 26px}
 
-/* products */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}
-.card:hover{border-color:#2f6bff88;transform:translateY(-4px)}
-.shot{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 45%,#16244a,#0b0d13 75%);position:relative}
-.shot svg{width:78%}
-.tag{position:absolute;top:14px;left:14px;font-size:12px;padding:4px 10px;border-radius:999px;background:#0008;border:1px solid var(--line);color:var(--ice)}
-.info{padding:20px 22px 24px}
-.info .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.info h3{font-size:28px}
-.price{color:var(--mute);font-size:15px}
-.info p{color:var(--mute);font-size:14px;margin:6px 0 18px}
-.dots{display:flex;gap:8px;margin-bottom:18px}
-.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
-.card .btn{width:100%}
-.note{color:#6f7889;font-size:13px;margin-top:20px}
+/* collection */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:48px 28px}
+.card .shot{aspect-ratio:4/5;background:linear-gradient(180deg,var(--navy2),var(--navy) 60%,#070b1c);display:grid;place-items:center;position:relative;overflow:hidden}
+.card .shot svg{width:80%;transition:transform .8s}
+.card:hover .shot svg{transform:scale(1.05)}
+.card .tag{position:absolute;top:18px;left:18px;font-size:13px;color:var(--ice);letter-spacing:.06em}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:22px}
+.card h3{font-size:30px}
+.card h3 em{font-size:20px}
+.card .price{color:var(--mute);font-size:15px}
+.card p{color:var(--mute);font-size:15px;margin:4px 0 14px}
+.dots{display:flex;gap:10px;margin-bottom:12px}
+.dots i{width:14px;height:14px;border-radius:50%;outline:1px solid #ffffff40;outline-offset:2px}
+.note{margin-top:40px}
 
-/* uses */
-.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.use{padding:30px 26px;border-radius:20px;background:linear-gradient(160deg,#111a33,#0b0d13 70%);border:1px solid var(--line)}
-.use svg{color:var(--glow);margin-bottom:22px}
-.use h3{margin-bottom:10px}
-.use p{color:var(--mute);font-size:15px}
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line)}
+.mo{padding:36px 28px 8px 0}
+.mo h3{font-size:30px;margin-bottom:12px}
+.mo p{color:var(--mute);font-size:15px}
 
-/* quality */
-.quality{background:var(--bg2)}
-.quality .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
-.feat{display:grid;gap:22px;margin-top:34px}
-.feat>div{display:grid;grid-template-columns:44px 1fr;gap:16px}
-.feat span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#2f6bff22;color:var(--glow);font-weight:700}
-.feat b{display:block;margin-bottom:2px}
+/* atelier list */
+.feat{display:grid;gap:0;margin-top:8px}
+.feat div{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px}
+.feat b{font-weight:400;color:var(--ink)}
 .feat p{color:var(--mute);font-size:15px}
-.box{border-radius:24px;padding:40px;background:radial-gradient(90% 90% at 30% 20%,#1a3a8f,#0b0d13 70%);border:1px solid var(--line);text-align:center}
-.box svg{width:100%}
-.box p{color:var(--ice);margin-top:16px;font-size:14px}
-@media(max-width:820px){.quality .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.feat div{grid-template-columns:1fr;gap:4px}}
 
 /* tips */
-.tips{display:flex;gap:4px;margin-top:40px;flex-wrap:wrap}
-.tip{flex:1 1 200px;padding:26px;background:var(--panel);border-top:3px solid var(--blue)}
-.tip:first-child{border-radius:16px 0 0 16px}.tip:last-child{border-radius:0 16px 16px 0}
-.tip b{font:500 34px "Cormorant Garamond",serif;color:var(--glow);display:block}
-.tip p{color:var(--mute);font-size:15px}
-@media(max-width:700px){.tip,.tip:first-child,.tip:last-child{border-radius:12px}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:56px}
+.tip{padding:0 28px 0 0}
+.tip b{font:400 italic 40px "Bodoni Moda",serif;color:var(--ice);display:block;margin-bottom:10px}
+.tip p{color:var(--mute);font-size:15px;padding-bottom:28px}
 
 /* faq */
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:600;font-size:17px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;font-size:18px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--glow);font-size:24px;transition:.2s}
+summary::after{content:"+";font:300 26px Jost;color:var(--mute);transition:.3s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);padding:0 0 18px;max-width:62ch}
-@media(max-width:820px){.faq .wrap{grid-template-columns:1fr;gap:28px}}
+details p{color:var(--mute);padding:0 0 24px;max-width:62ch;font-size:16px}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:32px}}
 
 /* newsletter */
-.news{background:linear-gradient(120deg,#0b1d55,#2f6bff);text-align:center}
-.news h2{color:#fff}
-.news .lead{color:#dbe6ff;margin:16px auto 30px}
-form{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap}
-input{flex:1 1 240px;min-height:52px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;padding:0 22px;font:16px Manrope,sans-serif}
-input::placeholder{color:#dbe6ffaa}
-.news .btn{background:#07080b;border-color:#07080b;color:#fff;min-height:52px}
-#msg{margin-top:16px;color:#fff;min-height:24px;font-weight:600}
+.news{background:var(--navy);text-align:center;border-top:1px solid var(--line)}
+.news .lead{margin:20px auto 40px}
+form{display:flex;max-width:560px;margin:0 auto;border-bottom:1px solid var(--ink)}
+input{flex:1;min-height:56px;border:0;background:none;color:var(--ink);font:300 17px Jost,sans-serif;padding:0 4px;outline:0}
+input::placeholder{color:var(--mute)}
+form:focus-within{border-color:var(--ice)}
+form button{background:none;border:0;color:var(--ink);font:400 15px Jost;letter-spacing:.08em;cursor:pointer;padding:0 8px;min-height:56px}
+#msg{margin-top:18px;color:var(--ice);min-height:26px;font-size:15px}
 
 /* footer */
-footer{background:#040507;border-top:1px solid var(--line)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px}
-footer h4{font-size:14px;margin:0 0 14px;color:var(--ink)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer{background:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h4{font-weight:400;font-size:15px;margin:0 0 16px;color:var(--ink)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer li a{color:var(--mute);text-decoration:none;font-size:15px}
 footer li a:hover{color:var(--ink)}
-footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
-.legal{max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#6f7889;font-size:13px}
-.pay{display:flex;gap:8px;flex-wrap:wrap}
-.pay span{border:1px solid var(--line);border-radius:6px;padding:3px 9px}
-@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+footer .about{color:var(--mute);font-size:15px;max-width:34ch;margin-top:18px}
+.legal{max-width:1240px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
 
-/* toast */
-#toast{visibility:hidden;position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--panel);border:1px solid var(--blue);padding:14px 22px;border-radius:14px;transition:.35s;z-index:20;font-size:15px;max-width:calc(100vw - 32px)}
-#toast.on{visibility:visible;transform:translate(-50%,0)}
+#toast{visibility:hidden;position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:14px 24px;transition:.35s;z-index:20;font-size:15px;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{visibility:visible;opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<div class="bar">Vorschau · PR Vision startet bald – trag dich ein und sichere dir Early Access</div>
+<div class="bar">Die erste Kollektion erscheint 2027 · Vorschau</div>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="PR Vision Startseite">
-      <svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="13" height="13" rx="5"/><rect x="20" y="3" width="13" height="13" rx="5"/><path d="M14 8c1.5-2 4.5-2 6 0"/></svg>
-      PR <b>Vision</b>
-    </a>
+  <div class="in">
     <nav>
       <a href="#kollektion">Kollektion</a>
-      <a href="#warum">Warum Blaulichtfilter</a>
-      <a href="#qualitaet">Qualität</a>
-      <a href="#faq">FAQ</a>
+      <a href="#warum">Blaues Licht</a>
+      <a href="#atelier">Atelier</a>
     </nav>
-    <div class="icons">
-      <button aria-label="Suche" data-t="Die Suche wird aktiv, sobald die Kollektion online ist."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <button aria-label="Konto" data-t="Kundenkonten werden mit dem Shop-Start freigeschaltet."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-      <button aria-label="Warenkorb" data-t="Dein Warenkorb ist noch leer."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 12H6.2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="count">0</span></button>
+    <a class="logo" href="#top">PR VISION</a>
+    <div class="right">
+      <button data-t="Die Suche öffnet mit der Kollektion.">Suche</button>
+      <button data-t="Ihr Warenkorb ist noch leer.">Warenkorb (0)</button>
     </div>
   </div>
 </header>
@@ -197,84 +177,85 @@ footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
 
 <section class="hero band">
   <div class="wrap">
-    <div>
-      <span class="soon">Kollektion 2027 · bald erhältlich</span>
-      <h1>Sieh klarer.<br><em>Schlaf besser.</em></h1>
-      <p class="lead">Premium-Brillen mit Blaulichtfilter für alle, die viele Stunden am Bildschirm verbringen. Zeitloses Design, leichte Rahmen und Gläser, die das kurzwellige blaue Licht von Displays reduzieren.</p>
-      <div class="cta">
-        <a class="btn solid" href="#news">Early Access sichern</a>
-        <a class="btn ghost" href="#warum">Warum es wichtig ist</a>
-      </div>
-    </div>
-
-    <svg viewBox="0 0 640 420" role="img" aria-label="Illustration einer schwarzen PR Vision Brille mit blau schimmernden Gläsern">
+    <svg viewBox="0 0 1000 430" role="img" aria-label="Gezeichnete schwarze Brille mit tiefblauen Gläsern auf spiegelnder Fläche">
       <defs>
-        <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fa8ff" stop-opacity=".55"/><stop offset="1" stop-color="#0b1a44" stop-opacity=".9"/></linearGradient>
-        <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3c"/><stop offset="1" stop-color="#050608"/></linearGradient>
-        <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2f6bff" stop-opacity=".45"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lens" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#3d63e8" stop-opacity=".55"/><stop offset=".55" stop-color="#0c1a4a" stop-opacity=".92"/><stop offset="1" stop-color="#03060f"/></linearGradient>
+        <linearGradient id="acet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262a33"/><stop offset=".35" stop-color="#0b0c0f"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a42" stop-opacity=".0"/><stop offset="1" stop-color="#050505"/></linearGradient>
+        <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d63e8" stop-opacity=".25"/><stop offset="1" stop-color="#3d63e8" stop-opacity="0"/></linearGradient>
       </defs>
-      <ellipse cx="320" cy="210" rx="300" ry="190" fill="url(#halo)"/>
-      <!-- light rays hitting lens -->
-      <g stroke="#5fa8ff" stroke-width="2" opacity=".55">
-        <path d="M20 40 160 150"/><path d="M0 110 150 175"/><path d="M60 0 190 135"/>
+      <!-- surface -->
+      <path d="M0 330h1000v100H0z" fill="url(#floor)"/>
+      <path d="M80 330h840" stroke="#ffffff22"/>
+      <!-- reflection -->
+      <g transform="translate(0 662) scale(1 -1)" opacity=".35">
+        <path d="M175 210q0-34 46-38h196q46 4 46 44v34q-6 82-118 86-104-2-152-66-18-24-18-60z" fill="url(#refl)"/>
+        <path d="M825 210q0-34-46-38H583q-46 4-46 44v34q6 82 118 86 104-2 152-66 18-24 18-60z" fill="url(#refl)"/>
       </g>
-      <g stroke="#bcd6ff" stroke-width="2" opacity=".25" stroke-dasharray="4 8">
-        <path d="M250 230 330 300"/><path d="M240 250 300 330"/>
-      </g>
-      <!-- shadow -->
-      <ellipse cx="320" cy="360" rx="230" ry="16" fill="#000" opacity=".55"/>
-      <!-- temples -->
-      <path d="M70 160 30 150 18 190" fill="none" stroke="#14171f" stroke-width="12" stroke-linecap="round"/>
-      <path d="M570 160 610 150 622 190" fill="none" stroke="#14171f" stroke-width="12" stroke-linecap="round"/>
+      <!-- temples receding -->
+      <path d="M170 196 118 182q-14-2-20 12l-14 70" fill="none" stroke="#111318" stroke-width="13" stroke-linecap="round"/>
+      <path d="M830 196l52-14q14-2 20 12l14 70" fill="none" stroke="#111318" stroke-width="13" stroke-linecap="round"/>
+      <!-- shadow on surface -->
+      <ellipse cx="500" cy="332" rx="330" ry="10" fill="#000" opacity=".8"/>
       <!-- frame -->
-      <path d="M60 150q0-30 40-34h150q42 4 42 40v40q-4 80-96 84-88-2-126-62-10-18-10-68z" fill="url(#frame)"/>
-      <path d="M580 150q0-30-40-34H390q-42 4-42 40v40q4 80 96 84 88-2 126-62 10-18 10-68z" fill="url(#frame)"/>
-      <path d="M292 160q28-22 56 0v12q-28-16-56 0z" fill="url(#frame)"/>
+      <path d="M160 200q0-46 56-50h206q52 4 54 52v42q-8 96-128 100-118-2-168-76-20-28-20-68z" fill="url(#acet)"/>
+      <path d="M840 200q0-46-56-50H578q-52 4-54 52v42q8 96 128 100 118-2 168-76 20-28 20-68z" fill="url(#acet)"/>
+      <path d="M472 196q28-24 56 0v20q-28-18-56 0z" fill="url(#acet)"/>
       <!-- lenses -->
-      <path d="M82 156q0-18 26-20h134q30 2 30 28v34q-4 62-80 66-70-2-100-50-10-16-10-58z" fill="url(#lens)"/>
-      <path d="M558 156q0-18-26-20H398q-30 2-30 28v34q4 62 80 66 70-2 100-50 10-16 10-58z" fill="url(#lens)"/>
-      <!-- reflections -->
-      <path d="M100 160q4-10 30-10h40l-60 70q-10-20-10-60z" fill="#fff" opacity=".14"/>
-      <path d="M386 160q4-10 30-10h40l-60 70q-10-20-10-60z" fill="#fff" opacity=".14"/>
-      <!-- light edge -->
-      <path d="M62 148q2-28 40-32h148q40 4 42 38" fill="none" stroke="#5a6478" stroke-width="2"/>
-      <path d="M578 148q-2-28-40-32H390q-40 4-42 38" fill="none" stroke="#5a6478" stroke-width="2"/>
-      <!-- hinge details -->
-      <rect x="64" y="146" width="10" height="6" rx="2" fill="#9aa3b5"/>
-      <rect x="566" y="146" width="10" height="6" rx="2" fill="#9aa3b5"/>
-      <text x="320" y="405" text-anchor="middle" fill="#9aa3b5" font-family="Manrope,sans-serif" font-size="13">Abbildung: Designentwurf</text>
+      <path d="M184 206q0-30 38-32h194q34 2 36 34v36q-6 76-106 80-98-2-140-62-22-30-22-56z" fill="url(#lens)"/>
+      <path d="M816 206q0-30-38-32H584q-34 2-36 34v36q6 76 106 80 98-2 140-62 22-30 22-56z" fill="url(#lens)"/>
+      <!-- light glints -->
+      <path d="M206 196q6-12 36-12h44l-74 86q-12-30-6-74z" fill="#fff" opacity=".12"/>
+      <path d="M570 196q6-12 36-12h44l-74 86q-12-30-6-74z" fill="#fff" opacity=".12"/>
+      <!-- top light edge -->
+      <path d="M163 196q4-42 54-46h204q50 4 54 46" fill="none" stroke="#5b6170" stroke-width="1.5"/>
+      <path d="M837 196q-4-42-54-46H579q-50 4-54 46" fill="none" stroke="#5b6170" stroke-width="1.5"/>
+      <!-- pins -->
+      <circle cx="176" cy="188" r="3" fill="#c9ccd4"/><circle cx="196" cy="188" r="3" fill="#c9ccd4"/>
+      <circle cx="824" cy="188" r="3" fill="#c9ccd4"/><circle cx="804" cy="188" r="3" fill="#c9ccd4"/>
+    </svg>
+    <p class="kick">Blaulichtfilter-Brillen · Kollektion 2027</p>
+    <h1>Die Kunst, <em>klar</em> zu sehen.</h1>
+    <p class="lead">Handverlesene Rahmen, Gläser mit Blaulichtfilter und ein Design, das bleibt. Gemacht für alle, deren Tag vor dem Bildschirm beginnt und endet.</p>
+    <div class="cta">
+      <a class="btn" href="#news">Vormerken</a>
+      <a class="link" href="#kollektion">Kollektion entdecken →</a>
+    </div>
+  </div>
+</section>
+
+<div class="promise">
+  <span>Kostenloser Versand ab 50 €</span><span>30 Tage Rückgabe</span><span>2 Jahre Garantie</span><span>Mit Etui und Pflegetuch</span>
+</div>
+
+<section class="band mani" id="warum">
+  <div class="wrap">
+    <h2>Unsere Augen sehen mehr <em>Bildschirm</em> als Himmel.</h2>
+    <p class="lead">Smartphone, Laptop, Konsole, Fernseher. Noch nie haben wir so viele Stunden in leuchtende Displays geschaut. Und noch nie war es so sinnvoll, bewusst damit umzugehen.</p>
+    <div class="facts" id="facts" style="text-align:left"></div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="art">
+    <svg viewBox="0 0 420 420" width="420" role="img" aria-label="Lichtstrahlen, deren blauer Anteil vom Brillenglas gefiltert wird">
+      <defs><linearGradient id="lens2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d63e8" stop-opacity=".5"/><stop offset="1" stop-color="#050a1e"/></linearGradient></defs>
+      <g stroke-width="1.5">
+        <path d="M20 120 210 200" stroke="#3d63e8"/><path d="M20 160 210 210" stroke="#4fa0f0"/><path d="M20 200 210 220" stroke="#e7d773"/><path d="M20 240 210 230" stroke="#f09a4a"/><path d="M20 280 210 240" stroke="#e0473c"/>
+        <path d="M230 220 400 240" stroke="#e7d773"/><path d="M230 228 400 280" stroke="#f09a4a"/><path d="M230 236 400 320" stroke="#e0473c"/>
+        <path d="M230 212 290 196" stroke="#3d63e8" stroke-dasharray="3 6" opacity=".6"/>
+      </g>
+      <ellipse cx="220" cy="220" rx="22" ry="120" fill="url(#lens2)" stroke="#5b6170"/>
+      <text x="220" y="378" text-anchor="middle" fill="#a3a7b3" font-family="Jost,sans-serif" font-size="14">Blau gefiltert, Farben bleiben</text>
     </svg>
   </div>
-</section>
-
-<section class="trust">
-  <div class="wrap" id="trust"></div>
-</section>
-
-<section class="band" id="warum">
-  <div class="wrap">
-    <div class="head">
-      <h2>Warum ein Blaulichtfilter<br>heute dazugehört</h2>
-      <p class="lead">Smartphone, Laptop, Konsole, Fernseher: Unsere Augen schauen so lange auf leuchtende Displays wie nie zuvor. Diese Fakten zeigen, warum sich bewusstes Sehen lohnt.</p>
-    </div>
-    <div class="facts" id="facts"></div>
-  </div>
-</section>
-
-<section class="spec band">
-  <div class="wrap">
-    <div>
-      <h2>So funktioniert der Filter</h2>
-      <p class="lead" style="margin-top:20px">Sichtbares Licht reicht von etwa 380 bis 780 Nanometer. Der kurzwellige, energiereiche Bereich zwischen etwa 380 und 500 nm wird als blaues Licht bezeichnet. Displays und LEDs strahlen davon besonders viel ab. PR Vision Gläser reduzieren gezielt diesen Anteil, während der Rest des Spektrums natürlich durchkommt.</p>
-    </div>
-    <div class="spectrum">
-      <div class="rail"><div class="filter"><span>Gefiltert</span></div></div>
+  <div class="txt">
+    <h2>Was der Filter <em>leistet</em></h2>
+    <p class="lead">Sichtbares Licht reicht von etwa 380 bis 780 Nanometer. Der kurzwellige, energiereiche Teil zwischen etwa 380 und 500 nm ist das blaue Licht, das LED-Displays besonders stark abgeben. PR Vision Gläser reduzieren diesen Anteil gezielt und lassen das übrige Spektrum für natürliche Farben durch.</p>
+    <div class="spec">
+      <p>Gefilterter Bereich</p>
+      <div class="rail"></div>
       <div class="ticks"><span>380 nm</span><span>500 nm</span><span>650 nm</span><span>780 nm</span></div>
-      <div class="legend">
-        <div><b>Blaues Licht</b><p>Kurzwellig und energiereich, wird von unseren Gläsern reduziert.</p></div>
-        <div><b>Restliches Spektrum</b><p>Grün, Gelb und Rot bleiben für natürliche Farben erhalten.</p></div>
-        <div><b>Entspiegelt</b><p>Weniger Reflexionen auf dem Glas bei Licht von vorne und hinten.</p></div>
-      </div>
     </div>
   </div>
 </section>
@@ -282,46 +263,46 @@ footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
 <section class="band" id="kollektion">
   <div class="wrap">
     <div class="head">
-      <h2>Die Kollektion</h2>
-      <p class="lead">Vier Silhouetten, ein Anspruch: leicht, robust und so elegant, dass du sie den ganzen Tag tragen willst.</p>
+      <h2>La <em>Collection</em></h2>
+      <p class="lead" style="max-width:40ch">Vier Silhouetten, ein Anspruch: leicht wie ein Gedanke, gefertigt, um Jahre zu halten.</p>
     </div>
     <div class="grid" id="products"></div>
-    <p class="note">Platzhalter: Modellnamen, Bilder und Preise werden ersetzt, sobald die finalen Brillen da sind.</p>
+    <p class="small note">Platzhalter: Namen, Bilder und Preise werden ersetzt, sobald die finalen Modelle vorliegen.</p>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2>Für jeden Bildschirm-Moment</h2></div>
-    <div class="uses" id="uses"></div>
+    <h2 style="margin-bottom:48px">Für jeden Moment <em>vor dem Licht</em></h2>
+    <div class="moments" id="moments"></div>
   </div>
 </section>
 
-<section class="quality band" id="qualitaet">
-  <div class="wrap">
-    <div>
-      <h2>Qualität, die man spürt</h2>
-      <p class="lead" style="margin-top:20px">Jede PR Vision wird in einem Etui geliefert, das sie schützt und gut aussieht. Durchdacht bis ins Detail, vom Scharnier bis zum Putztuch.</p>
-      <div class="feat" id="feat"></div>
-    </div>
-    <div class="box">
-      <svg viewBox="0 0 360 240" role="img" aria-label="Illustration des schwarzen PR Vision Etuis">
-        <defs><linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2230"/><stop offset="1" stop-color="#050608"/></linearGradient></defs>
-        <ellipse cx="180" cy="210" rx="140" ry="12" fill="#000" opacity=".5"/>
-        <rect x="40" y="70" width="280" height="130" rx="60" fill="url(#case)"/>
-        <path d="M40 130h280" stroke="#2f6bff" stroke-width="2"/>
-        <path d="M70 84q110-22 220 0" fill="none" stroke="#5a6478" stroke-width="2"/>
-        <text x="180" y="174" text-anchor="middle" fill="#bcd6ff" font-family="Cormorant Garamond,serif" font-size="26">PR Vision</text>
-      </svg>
-      <p>Hartschalen-Etui · Mikrofasertuch · Pflegeanleitung</p>
-    </div>
+<section class="split rev" id="atelier">
+  <div class="art">
+    <svg viewBox="0 0 420 360" width="440" role="img" aria-label="Detailzeichnung eines Brillenbügels mit Scharnier und PR Vision Gravur">
+      <defs><linearGradient id="arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e38"/><stop offset=".4" stop-color="#0c0d10"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+      <ellipse cx="210" cy="250" rx="180" ry="8" fill="#000" opacity=".6"/>
+      <path d="M40 170h250q30 0 52 14l40 26q6 4 6 12v6q-2 8-10 6l-44-24q-16-10-40-10H40z" fill="url(#arm)"/>
+      <path d="M40 171h250q28 0 50 13" fill="none" stroke="#6a7080" stroke-width="1.2"/>
+      <rect x="20" y="160" width="40" height="44" rx="6" fill="url(#arm)" stroke="#3a3f4c"/>
+      <circle cx="40" cy="176" r="3" fill="#c9ccd4"/><circle cx="40" cy="190" r="3" fill="#c9ccd4"/>
+      <text x="150" y="190" text-anchor="middle" fill="#b9c9f5" font-family="Bodoni Moda,serif" font-size="11" letter-spacing="3">PR VISION</text>
+      <path d="M40 150V120M40 120h60" stroke="#a3a7b3" stroke-width=".8"/><text x="106" y="124" fill="#a3a7b3" font-family="Jost,sans-serif" font-size="13">Federscharnier</text>
+      <path d="M150 205v40M150 245h60" stroke="#a3a7b3" stroke-width=".8"/><text x="216" y="249" fill="#a3a7b3" font-family="Jost,sans-serif" font-size="13">Gravur</text>
+    </svg>
+  </div>
+  <div class="txt">
+    <h2>Das <em>Atelier</em></h2>
+    <p class="lead">Jedes Detail ist eine Entscheidung. Vom Gewicht des Rahmens bis zum Klang, mit dem das Etui schließt.</p>
+    <div class="feat" id="feat"></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Gewohnheiten, die deinen Augen gut tun</h2>
-    <p class="lead" style="margin-top:16px">Die Brille ist ein Teil davon. Diese einfachen Regeln empfehlen Augenoptiker zusätzlich.</p>
+    <h2>Rituale für <em>ruhige</em> Augen</h2>
+    <p class="lead" style="margin-top:20px">Die Brille ist ein Teil davon. Diese Gewohnheiten empfehlen Augenoptiker zusätzlich.</p>
     <div class="tips" id="tips"></div>
   </div>
 </section>
@@ -329,8 +310,8 @@ footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
 <section class="band faq" id="faq" style="padding-top:0">
   <div class="wrap">
     <div>
-      <h2>Häufige Fragen</h2>
-      <p class="lead" style="margin-top:16px">Noch etwas offen? Schreib uns jederzeit, wir antworten persönlich.</p>
+      <h2>Fragen &amp; <em>Antworten</em></h2>
+      <p class="lead" style="margin-top:20px">Unser Kundenservice antwortet persönlich, an jedem Werktag.</p>
     </div>
     <div id="qa"></div>
   </div>
@@ -338,11 +319,11 @@ footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
 
 <section class="news band" id="news">
   <div class="wrap">
-    <h2>Sei bei den Ersten</h2>
-    <p class="lead">Trag dich ein und erfahre als Erstes, wann die Kollektion erscheint, inklusive exklusivem Launch-Vorteil.</p>
+    <h2>Als <em>Erste</em> erfahren</h2>
+    <p class="lead">Tragen Sie sich ein und erhalten Sie Zugang zur Kollektion, bevor sie öffentlich erscheint.</p>
     <form id="form">
-      <input id="email" type="email" required placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
-      <button class="btn" type="submit">Eintragen</button>
+      <input id="email" type="email" required placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button type="submit">Eintragen →</button>
     </form>
     <p id="msg" aria-live="polite"></p>
   </div>
@@ -353,16 +334,16 @@ footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
 <footer class="band">
   <div class="wrap">
     <div>
-      <a class="logo" href="#top">PR <b>Vision</b></a>
-      <p class="about">Premium-Brillen mit Blaulichtfilter für eine Welt voller Bildschirme. Designed für Komfort, gemacht, um zu bleiben.</p>
+      <a class="logo" href="#top" style="font-size:22px">PR VISION</a>
+      <p class="about">Brillen mit Blaulichtfilter für eine Welt voller Bildschirme. Gestaltet für Komfort, gemacht, um zu bleiben.</p>
     </div>
-    <div><h4>Shop</h4><ul><li><a href="#kollektion">Alle Brillen</a></li><li><a href="#kollektion">Neuheiten</a></li><li><a href="#news">Geschenkkarten</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#kollektion">Kollektion</a></li><li><a href="#kollektion">Neuheiten</a></li><li><a href="#news">Geschenkkarten</a></li></ul></div>
     <div><h4>Service</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#faq">Versand &amp; Rückgabe</a></li><li><a href="#faq">Kontakt</a></li></ul></div>
     <div><h4>Rechtliches</h4><ul><li><a href="#top">Impressum</a></li><li><a href="#top">Datenschutz</a></li><li><a href="#top">AGB</a></li><li><a href="#top">Widerrufsrecht</a></li></ul></div>
   </div>
   <div class="legal">
-    <span>© 2026 PR Vision · Shop-Vorschau</span>
-    <div class="pay"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Klarna</span></div>
+    <span>© 2026 PR Vision · Vorschau</span>
+    <span>Visa · Mastercard · PayPal · Apple Pay · Klarna</span>
   </div>
 </footer>
 
@@ -370,102 +351,81 @@ footer .about{color:var(--mute);font-size:15px;max-width:36ch;margin-top:14px}
 
 <script>
 {
-const ico = {
-  truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-  back:'<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/>',
-  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-  lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
-  desk:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
-  game:'<path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11v4M5 13h4"/>',
-  book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>',
-  moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>'
-};
-const svg = (k,s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
-
-const trust = [
-  ['truck','Kostenloser Versand','ab 50 € in DE'],
-  ['back','30 Tage Rückgabe','ohne Wenn und Aber'],
-  ['shield','2 Jahre Garantie','auf Rahmen und Scharniere'],
-  ['lock','Sicher bezahlen','SSL-verschlüsselt']
-];
-document.getElementById('trust').innerHTML = trust.map(([i,a,b]) => `<div>${svg(i,26)}<span>${a}<small>${b}</small></span></div>`).join('');
+const $ = id => document.getElementById(id);
 
 const facts = [
-  ['6,5 h','Bildschirmzeit pro Tag','So lange sind Internetnutzer weltweit im Schnitt täglich online, vor allem über Smartphone und Computer.','Quelle: DataReportal, Digital 2024 (etwa 6 Std. 40 Min.)'],
-  ['50 %','Klagen über müde Augen','Etwa die Hälfte oder mehr der regelmäßigen Bildschirmnutzer berichtet über Symptome digitaler Augenbelastung wie Trockenheit, Brennen oder Kopfschmerzen.','Quelle: Sheppard & Wolffsohn, BMJ Open Ophthalmology 2018'],
-  ['2×','Länger weniger Melatonin','In einer Harvard-Studie unterdrückte blaues Licht das Schlafhormon Melatonin etwa doppelt so lange wie grünes Licht gleicher Helligkeit.','Quelle: Harvard Health Publishing, 2020'],
-  ['3 h','Verschobener Schlafrhythmus','Im selben Experiment verschob blaues Licht den inneren Tagesrhythmus um etwa 3 Stunden, grünes Licht nur um etwa 1,5 Stunden.','Quelle: Harvard Health Publishing, 2020']
+  ['6,5','h','Bildschirmzeit am Tag','So lange sind Internetnutzer weltweit im Schnitt täglich online.','DataReportal, Digital 2024 (etwa 6 Std. 40 Min.)'],
+  ['50','%','Kennen müde Augen','Etwa die Hälfte der regelmäßigen Bildschirmnutzer berichtet von Trockenheit, Brennen oder Kopfschmerzen.','Sheppard & Wolffsohn, BMJ Open Ophthalmology 2018'],
+  ['2','×','Länger weniger Melatonin','Blaues Licht unterdrückte das Schlafhormon etwa doppelt so lange wie grünes Licht gleicher Helligkeit.','Harvard Health Publishing, 2020'],
+  ['3','h','Verschobener Rhythmus','Im selben Versuch verschob blaues Licht die innere Uhr um etwa 3 Stunden, grünes nur um etwa 1,5.','Harvard Health Publishing, 2020']
 ];
-document.getElementById('facts').innerHTML = facts.map(([n,h,p,c]) => `<div class="fact"><div class="n">${n}</div><h3>${h}</h3><p>${p}</p><cite>${c}</cite></div>`).join('');
+$('facts').innerHTML = facts.map(([n,u,h,p,c]) => `<div class="fact"><div class="n">${n}<i>${u}</i></div><h3>${h}</h3><p>${p}</p><cite>${c}</cite></div>`).join('');
 
 const frames = {
-  round:'<circle cx="62" cy="60" r="38"/><circle cx="178" cy="60" r="38"/><path d="M100 56q20-14 40 0"/>',
-  square:'<rect x="20" y="26" width="86" height="66" rx="12"/><rect x="134" y="26" width="86" height="66" rx="12"/><path d="M106 50q14-10 28 0"/>',
-  cat:'<path d="M18 36q40-14 88 0-2 48-44 54-40-4-44-54z"/><path d="M222 36q-40-14-88 0 2 48 44 54 40-4 44-54z"/><path d="M106 44q14-10 28 0"/>',
-  pilot:'<path d="M20 34h86q0 58-44 58-42 0-42-58z"/><path d="M134 34h86q0 58-42 58-44 0-44-58z"/><path d="M106 40q14-12 28 0M20 30h200"/>'
+  round:'<circle cx="62" cy="60" r="40"/><circle cx="178" cy="60" r="40"/><path d="M102 54q18-12 36 0" fill="none"/>',
+  square:'<rect x="18" y="26" width="88" height="66" rx="10"/><rect x="134" y="26" width="88" height="66" rx="10"/><path d="M106 48q14-10 28 0" fill="none"/>',
+  cat:'<path d="M16 34q44-14 90 2-2 46-46 54-40-4-44-56z"/><path d="M224 34q-44-14-90 2 2 46 46 54 40-4 44-56z"/><path d="M106 44q14-10 28 0" fill="none"/>',
+  pilot:'<path d="M20 34h86q0 58-44 58-42 0-42-58z"/><path d="M134 34h86q0 58-42 58-44 0-44-58z"/><path d="M106 40q14-12 28 0M20 30h200" fill="none"/>'
 };
 const products = [
-  ['Noir','round','Rund, zeitlos, ultraleicht','ab 89 €',['#0a0a0a','#2f6bff','#b9a27a'],'Bestseller'],
-  ['Azure','square','Markant eckig für den Office-Look','ab 89 €',['#0a0a0a','#1c2a4a','#c0c4cc'],'Neu'],
-  ['Midnight','cat','Elegantes Cat-Eye, feine Kanten','ab 99 €',['#0a0a0a','#3a1d2b','#2f6bff'],'Limitiert'],
-  ['Atlas','pilot','Pilotenform mit Metallsteg','ab 109 €',['#c0c4cc','#0a0a0a','#b9a27a'],'Premium']
+  ['Noir','Nº 1','round','Rund und zeitlos, ultraleichtes Acetat','89 €',['#0a0a0a','#1b2a66','#8e7a5a'],'Signatur'],
+  ['Azure','Nº 2','square','Klare Linien für den Alltag im Büro','89 €',['#0a0a0a','#13204a','#b9bcc4'],'Neu'],
+  ['Minuit','Nº 3','cat','Cat-Eye mit fein geschliffenen Kanten','99 €',['#0a0a0a','#2a1520','#3d63e8'],'Limitiert'],
+  ['Atlas','Nº 4','pilot','Pilotenform mit Steg aus Metall','109 €',['#b9bcc4','#0a0a0a','#8e7a5a'],'Edition']
 ];
-document.getElementById('products').innerHTML = products.map(([n,f,d,p,c,t]) => `
+$('products').innerHTML = products.map(([n,nr,f,d,p,c,t]) => `
   <article class="card">
     <div class="shot"><span class="tag">${t}</span>
-      <svg viewBox="0 0 240 120" fill="url(#pl)" stroke="#e6ebf5" stroke-width="5" stroke-linejoin="round">
-        <defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fa8ff" stop-opacity=".35"/><stop offset="1" stop-color="#0b1a44" stop-opacity=".7"/></linearGradient></defs>${frames[f]}</svg>
+      <svg viewBox="0 0 240 120" fill="#3d63e833" stroke="#f4f2ee" stroke-width="4" stroke-linejoin="round">${frames[f]}</svg>
     </div>
-    <div class="info">
-      <div class="row"><h3>${n}</h3><span class="price">${p}</span></div>
-      <p>${d}</p>
-      <div class="dots">${c.map(x => `<i style="background:${x}"></i>`).join('')}</div>
-      <button class="btn ghost" data-t="Wir benachrichtigen dich, sobald ${n} verfügbar ist.">Benachrichtigen</button>
-    </div>
+    <div class="row"><h3>${n} <em>${nr}</em></h3><span class="price">${p}</span></div>
+    <p>${d}</p>
+    <div class="dots">${c.map(x => `<i style="background:${x}"></i>`).join('')}</div>
+    <button class="link" data-t="Wir benachrichtigen Sie, sobald ${n} erhältlich ist.">Vormerken →</button>
   </article>`).join('');
 
-const uses = [
-  ['desk','Office','Lange Tage am Laptop, Videocalls und Tabellen ohne das Gefühl von müden Augen am Abend.'],
-  ['game','Gaming','Für lange Sessions vor Monitor und Konsole, mit leichtem Rahmen, der unter Headsets passt.'],
-  ['book','Studium','Lernen, Lesen, Recherchieren: dein Begleiter für jede Prüfungsphase.'],
-  ['moon','Abends','Weniger blaues Licht am Abend, wenn Serie und Smartphone noch an sind.']
+const moments = [
+  ['Im Büro','Lange Tage am Laptop, Videocalls und Tabellen, mit einem Rahmen, der nach acht Stunden noch sitzt.'],
+  ['Beim Spielen','Für lange Sessions vor Monitor und Konsole, schmal genug für jedes Headset.'],
+  ['Im Studium','Lesen, recherchieren, schreiben. Ein Begleiter für jede Prüfungsphase.'],
+  ['Am Abend','Weniger blaues Licht, wenn Serie und Smartphone noch leuchten.']
 ];
-document.getElementById('uses').innerHTML = uses.map(([i,h,p]) => `<div class="use">${svg(i,34)}<h3>${h}</h3><p>${p}</p></div>`).join('');
+$('moments').innerHTML = moments.map(([h,p]) => `<div class="mo"><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const feat = [
-  ['Gläser mit Blaulichtfilter','Reduzieren den kurzwelligen blauen Anteil, bei klarer, natürlicher Farbwiedergabe.'],
-  ['Entspiegelung & Kratzschutz','Mehrfach beschichtet für weniger Reflexionen und eine lange Lebensdauer.'],
-  ['Federscharniere','Passen sich jeder Kopfform an und halten auch bei täglichem Auf- und Absetzen.'],
-  ['Auch mit Sehstärke','Auf Wunsch mit individuellen Korrekturgläsern erhältlich.']
+  ['Blaulichtfilter','Reduziert den kurzwelligen Anteil bei klarer, natürlicher Farbwiedergabe.'],
+  ['Entspiegelung','Mehrfach beschichtet für weniger Reflexionen und Kratzschutz.'],
+  ['Federscharniere','Passen sich jeder Kopfform an, Tag für Tag.'],
+  ['Mit Sehstärke','Auf Wunsch mit individuellen Korrekturgläsern.'],
+  ['Etui & Tuch','Hartschalen-Etui und Mikrofasertuch in jeder Box.']
 ];
-document.getElementById('feat').innerHTML = feat.map(([b,p],i) => `<div><span>${['◐','◇','⌒','+'][i]}</span><div><b>${b}</b><p>${p}</p></div></div>`).join('');
+$('feat').innerHTML = feat.map(([b,p]) => `<div><b>${b}</b><p>${p}</p></div>`).join('');
 
 const tips = [
-  ['20-20-20','Alle 20 Minuten für 20 Sekunden auf etwas in etwa 6 Metern (20 Fuß) Entfernung schauen.'],
+  ['20 · 20 · 20','Alle 20 Minuten für 20 Sekunden auf etwas in etwa 6 Metern Entfernung schauen.'],
   ['Armlänge','Den Bildschirm etwa eine Armlänge entfernt und leicht unter Augenhöhe platzieren.'],
   ['Blinzeln','Am Bildschirm blinzeln wir deutlich seltener. Bewusstes Blinzeln hält die Augen feucht.'],
-  ['1 Stunde','Vor dem Schlafen möglichst etwa eine Stunde auf helle Displays verzichten.']
+  ['Eine Stunde','Vor dem Schlafen möglichst etwa eine Stunde auf helle Displays verzichten.']
 ];
-document.getElementById('tips').innerHTML = tips.map(([b,p]) => `<div class="tip"><b>${b}</b><p>${p}</p></div>`).join('');
+$('tips').innerHTML = tips.map(([b,p]) => `<div class="tip"><b>${b}</b><p>${p}</p></div>`).join('');
 
 const qa = [
-  ['Was ist blaues Licht?','Blaues Licht ist der kurzwellige, energiereiche Teil des sichtbaren Lichts, etwa 380 bis 500 Nanometer. Es kommt im Sonnenlicht vor, wird aber auch von LED-Bildschirmen, Smartphones und moderner Beleuchtung abgegeben.'],
-  ['Für wen sind PR Vision Brillen gedacht?','Für alle, die viel Zeit vor Bildschirmen verbringen: im Büro, beim Gaming, im Studium oder abends auf dem Sofa. Die Brillen gibt es ohne Sehstärke oder auf Wunsch mit Korrekturgläsern.'],
-  ['Verändern die Gläser die Farben?','Unsere Gläser sind so abgestimmt, dass Farben natürlich wirken. Ein leichter Schimmer auf der Glasoberfläche ist bei Blaulichtfiltern normal.'],
-  ['Kann ich die Brille den ganzen Tag tragen?','Ja. Die Rahmen sind leicht und mit Federscharnieren ausgestattet, damit sie auch nach vielen Stunden angenehm sitzen.'],
-  ['Wie lange dauert der Versand?','Innerhalb Deutschlands in der Regel 2 bis 4 Werktage. Ab 50 € Bestellwert ist der Versand kostenlos.'],
-  ['Kann ich die Brille zurückgeben?','Ja, du hast 30 Tage Zeit. Passt sie nicht, schick sie einfach zurück und du bekommst dein Geld erstattet.']
+  ['Was ist blaues Licht?','Der kurzwellige, energiereiche Teil des sichtbaren Lichts, etwa 380 bis 500 Nanometer. Es kommt im Sonnenlicht vor und wird auch von LED-Bildschirmen, Smartphones und moderner Beleuchtung abgegeben.'],
+  ['Für wen sind die Brillen gedacht?','Für alle, die viel Zeit vor Bildschirmen verbringen: im Büro, beim Spielen, im Studium oder am Abend. Erhältlich ohne Sehstärke oder mit Korrekturgläsern.'],
+  ['Verändern die Gläser die Farben?','Die Gläser sind so abgestimmt, dass Farben natürlich wirken. Ein leichter Schimmer auf der Oberfläche ist bei Blaulichtfiltern normal.'],
+  ['Wie lange dauert der Versand?','Innerhalb Deutschlands in der Regel 2 bis 4 Werktage, ab 50 € kostenlos.'],
+  ['Kann ich die Brille zurückgeben?','Ja, innerhalb von 30 Tagen. Senden Sie sie einfach zurück und Sie erhalten Ihr Geld erstattet.']
 ];
-document.getElementById('qa').innerHTML = qa.map(([q,a],i) => `<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('qa').innerHTML = qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-const toast = document.getElementById('toast');
+const toast = $('toast');
 let tt;
 const show = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2800); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); });
 
-document.getElementById('form').addEventListener('submit', e => {
+$('form').addEventListener('submit', e => {
   e.preventDefault();
-  document.getElementById('msg').textContent = 'Danke! In der Vorschau wird noch nichts gespeichert – im echten Shop landet deine Adresse in der Newsletter-Liste.';
+  $('msg').textContent = 'Vielen Dank. In der Vorschau wird noch nichts gespeichert, im echten Shop landet die Adresse in der Newsletter-Liste.';
   e.target.reset();
 });
 }
